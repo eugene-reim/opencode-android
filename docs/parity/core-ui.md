@@ -415,3 +415,10 @@ and `ellipsis` (every overflow menu) is the vertical `more_vert`, as on other An
 | `xmark` | `close` | `ms_close` | `SFSymbol.Xmark` | AttachmentCameraView, BrowserView, DrawerSearchPill, OnboardingPlaygroundControls, RequestDockView, RequestReviewView, ServerTitleView, ShareView, ShellOutputView, SinceYouLeft, TranscriptImageViewer, TuningPanelView, VoiceView |
 | `xmark.circle` | `cancel` | `ms_cancel` | `SFSymbol.XmarkCircle` | LinkPreviewViews, TuningPanelView |
 | `xmark.circle.fill` | `cancel` (fill) | `ms_cancel_fill` | `SFSymbol.XmarkCircleFill` | ModelListContent, SessionView+Attachments, SharedLocation, ShellOutputView, TranscriptEntryView |
+
+### Android-only additional symbol fonts
+
+The initial storage layer imports one TTF/OTF into private no-backup storage, validates bounded
+SFNT tables and Android font loading before atomic publication, and identifies it by SHA-256.
+Selection and rendering options use shared keys; missing or corrupt restored files resolve to no
+custom font. No font picker or rendering integration is exposed at this stage.
