@@ -1,6 +1,6 @@
-# OpenCode Android — maintained fork
+# OpenCode Extended
 
-An unofficial, independently maintained fork of [OpenCode for Android](https://github.com/anomalyco/opencode-android), focused on practical improvements to the mobile OpenCode experience.
+OpenCode Extended (OCX) is an unofficial, independently maintained fork of [OpenCode for Android](https://github.com/anomalyco/opencode-android), focused on practical improvements to the mobile OpenCode experience.
 
 The goal is to extend the original client with useful features while staying close to upstream. This fork uses the same OpenCode server and pairing protocol and preserves the original architecture, Android-native design and typography unless a specific improvement requires a change. It is not a replacement backend or an official Anomaly release.
 
@@ -19,7 +19,7 @@ Additional symbol fonts are the first improvement, not the scope of the whole pr
 3. Launch the client and pair it with your OpenCode server using `opencode pair --remote`.
 4. Enable and configure optional experimental features as needed.
 
-The current app label is OpenCode Nerd Fonts, reflecting the first experimental build. See the [symbol font guide](docs/features/symbol-fonts.md) for configuration. A separate application ID also means separate settings and credentials; Android may ask which client should open shared pairing/session links.
+The application ID is `io.github.eugenereim.opencode`. See the [symbol font guide](docs/features/symbol-fonts.md) for configuration. A separate application ID also means separate settings and credentials; Android may ask which client should open shared pairing/session links. Earlier private Nerd Fonts test builds used a different application ID and require a fresh OCX installation, pairing and configuration.
 
 For updates, install a newer signed APK from the same fork over the existing installation. Published updates retain the package and signing certificate and use increasing version codes.
 

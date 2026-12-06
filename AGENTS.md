@@ -3,7 +3,7 @@
 <!-- tallow -->
 
 The OpenCode app for Android (Kotlin, Jetpack Compose, Material 3 Expressive).
-This distribution branch belongs to the unofficial maintained OpenCode Android fork.
+This distribution branch belongs to OpenCode Extended (OCX), an unofficial maintained OpenCode Android fork.
 Keep feature changes on dedicated `feat/*` branches, distribution changes here,
 and `dev` as a clean upstream mirror. See [fork maintenance](docs/fork-maintenance.md).
 Nerd Fonts support is the first feature, not the project's overall scope.

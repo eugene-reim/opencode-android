@@ -23,7 +23,7 @@ import kotlinx.coroutines.launch
  * `fixture` (see [HomeWidgetFixtures]) replaces the saved widget data first. `-S` stops the app, so its own
  * session list doesn't replace the fixture:
  *
- *     adb shell am start -S -n ai.opencode.mobilecode.debug/ai.opencode.feature.system.widgets.home.HomeWidgetLabActivity \
+ *     adb shell am start -S -n io.github.eugenereim.opencode.debug/ai.opencode.feature.system.widgets.home.HomeWidgetLabActivity \
  *         --es widget Sessions --es sizes 180x110,250x180,250x280 --es fixture busy
  *
  * With `--ez pin true` it asks the launcher to place the real widget instead.

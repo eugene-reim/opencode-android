@@ -144,7 +144,7 @@ jobs:
           printf '%s  %s\n' "$EXPECTED_DIGEST" unsigned/app-release-unsigned.apk | sha256sum -c -
           tools="$ANDROID_HOME/build-tools/37.0.0"
           badging=$("$tools/aapt" dump badging unsigned/app-release-unsigned.apk)
-          grep -Fq "package: name='ai.opencode.mobilecode.nerdfonts' versionCode='$VERSION_CODE' versionName='$VERSION_NAME'" <<< "$badging"
+          grep -Fq "package: name='io.github.eugenereim.opencode' versionCode='$VERSION_CODE' versionName='$VERSION_NAME'" <<< "$badging"
           ! grep -q '^application-debuggable' <<< "$badging"
           test -n "$ANDROID_KEYSTORE_BASE64"
           test -n "$ANDROID_KEYSTORE_PASSWORD"
@@ -154,7 +154,7 @@ jobs:
           printf '%s\n' "$ANDROID_KEYSTORE_PASSWORD" > "$keys/password"
           unset ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD
           mkdir signed
-          filename="opencode-fork-$VERSION_NAME-$VERSION_CODE.apk"
+          filename="opencode-extended-$VERSION_NAME-$VERSION_CODE.apk"
           "$tools/zipalign" -P 16 -f 4 unsigned/app-release-unsigned.apk "$keys/aligned.apk"
           "$tools/apksigner" sign --ks "$keys/key.p12" --ks-type PKCS12 --ks-key-alias nerdfonts \
             --ks-pass "file:$keys/password" --v4-signing-enabled false --out "signed/$filename" "$keys/aligned.apk"
@@ -200,7 +200,7 @@ jobs:
           [[ "$VERSION_NAME" =~ ^[0-9][A-Za-z0-9.-]{0,63}$ ]]
           [[ "$VERSION_CODE" =~ ^[1-9][0-9]*$ ]]
           [[ "$EXPECTED_DIGEST" =~ ^[a-f0-9]{64}$ ]]
-          test "$FILENAME" = "opencode-fork-$VERSION_NAME-$VERSION_CODE.apk"
+          test "$FILENAME" = "opencode-extended-$VERSION_NAME-$VERSION_CODE.apk"
           cd signed
           test "$(cat source-commit.txt)" = "$GITHUB_SHA"
           printf '%s  %s\n' "$EXPECTED_DIGEST" "$FILENAME" | sha256sum -c -
@@ -215,8 +215,8 @@ jobs:
             echo "Tag already exists; refusing to reuse."
             exit 1
           fi
-          printf 'Unofficial experimental OpenCode Android fork.\n\nVersion: %s (%s)\nSource: %s\nCI: %s/%s/actions/runs/%s\n\nReview release notes and validate installation before publishing.\n' \
+          printf 'OpenCode Extended, an unofficial experimental OpenCode Android fork.\n\nVersion: %s (%s)\nSource: %s\nCI: %s/%s/actions/runs/%s\n\nReview release notes and validate installation before publishing.\n' \
             "$VERSION_NAME" "$VERSION_CODE" "$GITHUB_SHA" "$GITHUB_SERVER_URL" "$GH_REPO" "$GITHUB_RUN_ID" > release-notes.md
-          gh release create "$tag" "$FILENAME" "$FILENAME.sha256" --target "$GITHUB_SHA" --draft --prerelease --latest=false --title "OpenCode fork $VERSION_NAME" --notes-file release-notes.md
+          gh release create "$tag" "$FILENAME" "$FILENAME.sha256" --target "$GITHUB_SHA" --draft --prerelease --latest=false --title "OpenCode Extended $VERSION_NAME" --notes-file release-notes.md
           gh release view "$tag" --json isDraft,isPrerelease,targetCommitish,assets > release.json
           python3 -c 'import json,os; r=json.load(open("release.json")); assert r["isDraft"] and r["isPrerelease"] and r["targetCommitish"]==os.environ["GITHUB_SHA"]; a={v["name"]:v for v in r["assets"]}; assert set(a)=={os.environ["FILENAME"],os.environ["FILENAME"]+".sha256"}; assert a[os.environ["FILENAME"]]["digest"]=="sha256:"+os.environ["EXPECTED_DIGEST"]'

@@ -1,6 +1,6 @@
 # Downstream maintenance
 
-This is a maintained downstream patch set, not an independently developed
+OpenCode Extended (OCX) is a maintained downstream patch set, not an independently developed
 OpenCode client. Prefer upstream fixes and avoid unnecessary redesigns, protocol
 changes and dependencies. Maintain independently reviewable improvements;
 additional symbol fonts are the first feature, not the limit of the project.
@@ -66,7 +66,7 @@ The native runner contains synthetic test fixtures, not production assets.
 ## Cloud release workflow
 
 Open Actions > Fork build > Run workflow on the release branch. Enter a version
-name (for example 0.1.1-fork.1). An empty version runs CI only. Approve the signing
+name (for example 0.1.0-ocx.1). An empty version runs CI only. Approve the signing
 deployment after inspecting the source revision and build result. The workflow
 uses versionCode 1000 + the workflow run number; do not reset this counter or
 publish an older draft over a newer version. Re-running a published build must not
@@ -94,7 +94,9 @@ Keep a record of the exact source commit, version, certificate digest, APK diges
 test reports and R8 mapping locally. Do not include private diagnostic data in public
 artifacts.
 
-Use the same package ID and certificate for all updates. Increase versionCode for
+Use the public OCX package ID `io.github.eugenereim.opencode` and the same
+signing certificate for all updates. Earlier private test builds used a different
+ID; they are not public update targets. Increase versionCode for
 each public release; prefer the cloud workflow counter to avoid collisions. The
 version name should identify the fork version and the release notes should
 identify the upstream revision. Treat unsigned CI artifacts as build

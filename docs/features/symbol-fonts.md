@@ -1,6 +1,6 @@
 # Additional symbol fonts
 
-The first experimental feature in the OpenCode Android fork adds support for symbols from imported TTF and OTF fonts, including Nerd Fonts icons. Inter remains the normal UI font and OpenMono remains the normal code font. The imported font supplies supported Unicode Private Use Area (PUA) glyphs.
+The first experimental feature in OpenCode Extended adds support for symbols from imported TTF and OTF fonts, including Nerd Fonts icons. Inter remains the normal UI font and OpenMono remains the normal code font. The imported font supplies supported Unicode Private Use Area (PUA) glyphs.
 
 ## Configure
 
