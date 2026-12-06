@@ -1,52 +1,61 @@
 # Downstream maintenance
 
-This is a small, maintained downstream patch set, not an independently developed
-OpenCode client. Prefer upstream fixes and avoid unrelated redesigns, protocol
-changes and dependencies. If upstream implements symbol font support, evaluate
-migration to the upstream feature and retire the redundant patch.
+This is a maintained downstream patch set, not an independently developed
+OpenCode client. Prefer upstream fixes and avoid unnecessary redesigns, protocol
+changes and dependencies. Maintain independently reviewable improvements;
+additional symbol fonts are the first feature, not the limit of the project.
+If upstream adopts a downstream feature, evaluate migration and retire the
+redundant patch.
 
 ## Branches
 
 | Branch | Purpose |
 | --- | --- |
 | `dev` | Unmodified mirror of upstream/dev; fast-forward only |
-| `feat/custom-fonts` | Feature implementation, tests, translations and parity docs; no distribution branding or release configuration |
-| `release` | Integrates the feature; owns the unofficial app identity, release docs and fork-specific CI |
+| `feat/*` | Individual feature implementations, tests, translations and parity docs; no distribution branding or release configuration |
+| `feat/custom-fonts` | Additional symbol fonts, the first feature branch |
+| `fix/*` | Focused fixes as needed, targeting the relevant feature or distribution branch |
+| `release` | Integrates reviewed features; owns the unofficial app identity, release docs and fork-specific CI |
 
 The upstream remote is read-only by convention. Never push to it. Keep published
-history intact; integrate new upstream commits into the feature branch with a
-reviewed merge, then merge the feature into the release branch. Before publishing
-anything, verify the upstream base and review the resulting diff. Do not sync
+history intact; integrate new upstream commits into active feature branches with
+reviewed merges, then integrate them into the release branch and resolve any
+cross-feature conflicts there. Keep independent features free of unrelated
+downstream branding or changes. Before publishing anything, verify the upstream
+base and review the resulting diff. Do not sync
 `dev` while inherited upstream workflows could run in the fork.
 
 For each upstream update:
 
-1. Fetch upstream/dev and review changes to shared storage, typography,
-   transcript, settings, dependencies, security and server API.
-2. Update the mirror and integrate upstream into the feature branch.
-3. Resolve conflicts in the feature branch; keep upstream behavior wherever possible.
-4. Run the full repository check, native symbol-font instrumentation and release build.
-5. Merge the reviewed feature into the release branch. Review any upstream workflow
-   changes: the release branch must not run Anomaly's Play publishing or PR-closing automation.
-6. Verify install/update, pairing, existing font selection, preview, representative
-   transcripts, clipboard, and performance. Publish only a reviewed build.
+1. Fetch upstream/dev and review changes affecting downstream features, dependencies,
+   security and server API.
+2. Update the mirror and integrate upstream into the relevant active feature branches.
+3. Resolve feature-level conflicts; keep upstream behavior wherever possible.
+4. Run relevant feature tests and review each patch.
+5. Integrate the reviewed changes into the release branch. Review interactions between
+   features and upstream workflow changes: the release branch must not run Anomaly's
+   Play publishing or PR-closing automation.
+6. Run the full repository check, release build and applicable native/feature tests.
+   Verify install/update, pairing and affected user flows. Publish only a reviewed build.
 
 Upstream currently directs external contributors to issues rather than pull
-requests. Discuss the feature in existing issue #368 when appropriate; offer
+requests. Discuss each improvement in the relevant upstream issue and offer
 the clean feature diff and test results, not the distribution branch.
+Additional symbol fonts relate to existing issue #368.
 
 ## Build and verification
 
-Follow the upstream AGENTS.md rules for application code. The fork-specific workflow runs only on the distribution branch. Push builds
-run checks and produce unsigned artifacts with read-only permissions. A manual
+Follow the upstream AGENTS.md rules for application code. The fork-specific workflow
+runs only on the distribution branch. Push builds run checks and produce unsigned
+artifacts with read-only permissions. A manual
 dispatch with a nonempty release_version first runs the same checks, then requests
 approval in the protected release environment before signing in a separate runner.
 The signing job has read-only repository permissions, never checks out or executes
 repository code, and checks the exact build digest, package identity, version and
 signing certificate. A separate job without signing credentials creates a draft
-prerelease; review and publish that draft manually. Keep upstream automation on the mirror inactive; do not enable or dispatch
-its release workflow in the fork. The standard runner and fork workflow must be
-validated on GitHub before relying on them.
+prerelease; review and publish that draft manually. Keep upstream automation on the
+mirror inactive; do not enable or dispatch its release workflow in the fork. The
+standard runner and fork workflow must be validated on GitHub before relying on them.
 
 Run `scripts/check.sh` for translations, debug assemblies, lint and all JVM tests.
 Run `./gradlew :app:assembleRelease :app:lintRelease` with explicit
@@ -86,8 +95,9 @@ test reports and R8 mapping locally. Do not include private diagnostic data in p
 artifacts.
 
 Use the same package ID and certificate for all updates. Increase versionCode for
-each public release; prefer the cloud workflow counter to avoid collisions. The version name should identify the fork version and the release
-notes should identify the upstream revision. Treat unsigned CI artifacts as build
+each public release; prefer the cloud workflow counter to avoid collisions. The
+version name should identify the fork version and the release notes should
+identify the upstream revision. Treat unsigned CI artifacts as build
 outputs, not trusted installable releases.
 
 Publish signed APKs and checksums as experimental GitHub prereleases only after
@@ -108,5 +118,6 @@ the maintainer cannot provide.
 - Public distribution creates maintenance expectations; keep releases experimental
   until broader device and real-world testing is available.
 
-If maintaining this patch becomes costly, prefer freezing new features and offering
-the implementation to upstream over developing an incompatible client.
+If maintaining the downstream patch set becomes costly, prefer freezing new
+features and offering improvements to upstream over developing an incompatible
+client.

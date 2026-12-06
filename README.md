@@ -1,67 +1,53 @@
-# OpenCode Nerd Fonts (unofficial Android fork)
+# OpenCode Android — maintained fork
 
-An experimental build of [OpenCode for Android](https://github.com/anomalyco/opencode-android)
-with support for importing additional symbol fonts. This is a downstream fork, not an
-official Anomaly release or a replacement for the OpenCode project.
+An unofficial, independently maintained fork of [OpenCode for Android](https://github.com/anomalyco/opencode-android), focused on practical improvements to the mobile OpenCode experience.
 
-The fork stays close to upstream and uses the same OpenCode server and pairing protocol.
-It preserves Inter for ordinary text and OpenMono for code; an imported TTF or OTF
-supplies supported Unicode Private Use Area (PUA) symbols, including Nerd Fonts icons.
+The goal is to extend the original client with useful features while staying close to upstream. This fork uses the same OpenCode server and pairing protocol and preserves the original architecture, Android-native design and typography unless a specific improvement requires a change. It is not a replacement backend or an official Anomaly release.
 
-## Install and configure
+## What is different?
 
-- Android 13 or later. Native device validation so far was on Android 16.
-- Install a signed experimental APK from this fork's GitHub Releases when one is available.
-  The package is `ai.opencode.mobilecode.nerdfonts`, separate from the official client.
-- Pair with your OpenCode server using `opencode pair --remote`.
-- Open Settings > Experimental and enable Additional Symbol Fonts.
-- Open Settings > Appearance > Fonts, select a TTF or OTF (up to 32 MiB),
-  and inspect the preview. For Nerd Fonts, use the Symbols Only Mono font from the
-  [official Nerd Fonts releases](https://github.com/ryanoasis/nerd-fonts/releases).
-- The advanced options control symbol priority and monospace cell fitting.
+| Feature | Status |
+| --- | --- |
+| [Additional symbol fonts (Nerd Fonts and compatible TTF/OTF)](docs/features/symbol-fonts.md) | Available, experimental |
 
-The experimental setting is off by default. Import is local to the app's private
-storage; no font is uploaded to your server, and no font download is bundled with
-the production application beyond upstream's existing fonts.
+Additional symbol fonts are the first improvement, not the scope of the whole project. Future improvements will be documented here when implemented. New features should be independently reviewable, tested and suitable for upstream adoption where practical.
 
-Updates must have the same package and signing certificate and a nondecreasing
-version code; the fork uses increasing version codes for published updates.
-The original client and this fork have separate settings and credentials.
-Both can register OpenCode pairing/session links, so Android may ask which app to open.
+## Install
 
-## Scope and limitations
+1. Download a signed APK from this fork's [GitHub Releases](https://github.com/eugene-reim/opencode-android/releases) when a public release is available. Builds require Android 13 or later.
+2. Open the APK and install it. The fork can coexist with the official client because it uses a separate application ID.
+3. Launch the client and pair it with your OpenCode server using `opencode pair --remote`.
+4. Enable and configure optional experimental features as needed.
 
-This is additional symbol coverage, not arbitrary replacement of UI or code fonts.
-The normal composer and non-PUA characters retain the upstream rendering behavior.
-The fork targets the upstream server contract and does not maintain a separate backend.
-Translations for the new settings are generated and have not all been reviewed by
-native speakers.
+The current app label is OpenCode Nerd Fonts, reflecting the first experimental build. See the [symbol font guide](docs/features/symbol-fonts.md) for configuration. A separate application ID also means separate settings and credentials; Android may ask which client should open shared pairing/session links.
 
-The native checks and the local Android 16 tests covered import, preview,
-transcript/Markdown/code/tool rendering, clipboard round trips, cancellation,
-durable selection and monospace alignment. Short scrolling measurements on one
-device are not a guarantee of performance on all devices or long model streams.
-See [native tests](core/src/androidTest/README.md).
+For updates, install a newer signed APK from the same fork over the existing installation. Published updates retain the package and signing certificate and use increasing version codes.
 
-## Development and releases
+## Project approach
 
-See [fork maintenance](docs/fork-maintenance.md) for branch boundaries,
-upstream synchronization, testing, signing and publication. The feature-only patch
-is maintained separately from this distribution branch. Upstream requests are
-discussed in [upstream issues](https://github.com/anomalyco/opencode-android/issues),
-including [font customisation #368](https://github.com/anomalyco/opencode-android/issues/368).
+- Track upstream fixes, security updates and new capabilities instead of maintaining an independent implementation.
+- Keep additional features isolated and avoid unnecessary dependencies, protocol changes and redesigns.
+- Test each feature and its integration with the original client; prioritize reliability and performance.
+- Offer useful improvements to upstream through its issue tracker. If upstream adopts a feature, retire the redundant downstream patch where appropriate.
+- Distribute reviewed, signed builds without requiring users to build the app themselves.
 
-Build using JDK 17 and the required Android SDK:
+This is an experimental project, not a promise of a fixed release schedule, support or compatibility across every device. Real-device validation so far has been on Android 16.
+
+## Development
+
+The repository separates the upstream mirror (`dev`), feature branches (`feat/*`), and the integrated distribution branch (`release`). See [maintenance and release policy](docs/fork-maintenance.md) and [agent rules](AGENTS.md).
+
+Build with JDK 17 and the required Android SDK:
 
 ```sh
 scripts/check.sh
 ./gradlew :app:assembleRelease :app:lintRelease
 ```
 
-The Gradle release output is unsigned. Do not distribute it as an installable release.
+The Gradle release output is unsigned. Public builds are signed and distributed separately after review.
+
+Issues affecting the original client belong in the [upstream issue tracker](https://github.com/anomalyco/opencode-android/issues). A separate issue tracker for fork-specific reports has not been enabled yet.
 
 ## License and attribution
 
-Based on OpenCode Android, copyright (c) 2026 Anomaly, under the
-[MIT License](LICENSE). Original license notices and bundled font licenses are
-retained. This unofficial fork is not endorsed by Anomaly.
+Based on OpenCode Android, copyright (c) 2026 Anomaly, under the [MIT License](LICENSE). Original license notices and bundled font licenses are retained. This independently maintained fork is not endorsed by Anomaly.
