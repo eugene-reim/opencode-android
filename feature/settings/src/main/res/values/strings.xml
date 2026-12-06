@@ -244,4 +244,18 @@
     <string name="settings_pairing_point_camera">Point your camera at the QR code</string>
     <string name="settings_pairing_paste_link">Paste Pairing Link</string>
     <string name="settings_pairing_computer_hint">On your computer, open OpenCode’s Settings → Pairing, or run %1$s in a terminal.</string>
+    <string name="settings_symbol_fonts_title">Fonts</string>
+    <string name="settings_symbol_font_title">Additional Symbol Font</string>
+    <string name="settings_symbol_font_description">Display additional icons without changing regular text. Choose a TTF or OTF file.</string>
+    <string name="settings_symbol_font_none">Not configured</string>
+    <string name="settings_symbol_font_choose">Choose Font File</string>
+    <string name="settings_symbol_font_loading">Loading Font…</string>
+    <string name="settings_symbol_font_preview">Preview</string>
+    <string name="settings_symbol_font_advanced">Advanced Settings</string>
+    <string name="settings_symbol_font_prefer">Prefer additional symbols</string>
+    <string name="settings_symbol_font_fit">Align symbols in monospace text</string>
+    <string name="settings_symbol_font_invalid">Couldn’t load this font. Choose a valid TTF or OTF file.</string>
+    <string name="settings_symbol_font_too_large">The font file is larger than 32 MiB.</string>
+    <string name="settings_symbol_font_unreadable">Couldn’t read this font file.</string>
+    <string name="settings_symbol_font_unavailable">The saved font is unavailable. Choose the file again or remove it.</string>
 </resources>

@@ -67,6 +67,8 @@ enum class ExperimentalFeature(
     // Transcript
     inAppBrowser("in-app-browser", R.string.core_experiment_in_app_browser_title, ExperimentalGroup.transcript, "safari"),
 
+    symbolFonts("symbol-fonts", R.string.core_experiment_symbol_fonts_title, ExperimentalGroup.transcript, "textformat"),
+
     // Removed; kept only until the modules that still read them port the removal.
 
     /** Never on. */

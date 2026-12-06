@@ -298,3 +298,9 @@ left to that module's port ("skipped"); "dropped" tests can't exist on Android.
 Production bugs the ported tests found: none (every ported test passed against the existing port).
 
 Total: 101 settings tests, all passing. Robolectric (test-only, `isIncludeAndroidResources`) runs only `WhatsNewDotSymbolTests`.
+
+### Android-only additional symbol fonts
+
+Appearance > Fonts is gated by the off-by-default Additional Symbol Fonts experiment.
+The reducer owns import, selection, removal and recovery; the page uses the platform document
+picker and displays a live sample. Ordinary interface and monospace fonts remain unchanged.

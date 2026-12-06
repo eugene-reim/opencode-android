@@ -429,3 +429,7 @@ Inter and OpenMono still render ordinary text through their original families. N
 checks glyph ownership rather than accepting Android's system fallback as an imported glyph;
 proportional mono fitting uses measured advances and bounded per-font caches. The renderer is
 not yet wired to settings or transcript surfaces.
+
+Settings exposes the imported symbol font through an Android-only experimental Appearance page,
+with a system document picker, preview, removal and optional conflict/monospace controls.
+The preview uses the production renderer; transcript integration remains a separate step.

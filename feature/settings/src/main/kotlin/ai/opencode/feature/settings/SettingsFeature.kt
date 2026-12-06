@@ -33,6 +33,7 @@ sealed interface SettingsPage {
     data object Server : SettingsPage
     data object Appearance : SettingsPage
     data object Themes : SettingsPage
+    data object SymbolFonts : SettingsPage
     data object Language : SettingsPage
     /** Settings › Sessions: the transcript and composer preferences. */
     data object Sessions : SettingsPage
@@ -98,6 +99,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         val serverDetails: ServerDetailsFeature.State? = null,
         val modelVisibility: ModelVisibilityFeature.State? = null,
         val voice: VoiceSettingsFeature.State = VoiceSettingsFeature.State(),
+        val symbolFonts: SymbolFontSettingsFeature.State = SymbolFontSettingsFeature.State(),
     ) {
         enum class Root { settings, whatsNew }
 
@@ -147,6 +149,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         data class ServerDetails(val action: ServerDetailsFeature.Action) : Action
         data class ModelVisibility(val action: ModelVisibilityFeature.Action) : Action
         data class Voice(val action: VoiceSettingsFeature.Action) : Action
+        data class SymbolFonts(val action: SymbolFontSettingsFeature.Action) : Action
 
         data class Delegate(val action: SettingsDelegate) : Action
     }
@@ -174,6 +177,13 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
     private val core = Reducer<State, Action> { state, action -> reduceCore(state, action) }
 
     private val body: Reducer<State, Action> = combine(
+        scope(
+            state = { it.symbolFonts },
+            setState = { s, c -> s.copy(symbolFonts = c) },
+            action = { (it as? Action.SymbolFonts)?.action },
+            embed = { Action.SymbolFonts(it) },
+            child = SymbolFontSettingsFeature(),
+        ),
         scope(
             state = { HomeSettingsFeature.State(server = it.server) },
             setState = { s, _ -> s },
@@ -261,7 +271,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         )
         is Action.Settings -> Reduced(state)
         is Action.WhatsNew -> whatsNew(state, action.action)
-        is Action.ServerDetails, is Action.ModelVisibility, is Action.Voice -> Reduced(state)
+        is Action.ServerDetails, is Action.ModelVisibility, is Action.Voice, is Action.SymbolFonts -> Reduced(state)
         is Action.Delegate -> when (action.action) {
             else -> Reduced(state)
         }
