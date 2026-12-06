@@ -6,8 +6,9 @@ The OpenCode app for Android (Kotlin, Jetpack Compose, Material 3 Expressive).
 This distribution branch belongs to the unofficial OpenCode Nerd Fonts fork.
 Keep feature changes on `feat/custom-fonts`, distribution changes here, and
 `dev` as a clean upstream mirror. See [fork maintenance](docs/fork-maintenance.md).
-Use the fork's read-only build workflow; never run upstream's Play release
-automation. Signing and publication are separate, explicitly authorized local steps.
+Use the fork's read-only build job; never run upstream's Play release automation.
+Cloud signing requires an explicit dispatch and environment approval; a separate
+job prepares a draft release. Publication requires manual review.
 All application architecture and design rules below remain upstream rules.
 
 ## The iOS app is a reference

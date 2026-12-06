@@ -11,7 +11,7 @@ migration to the upstream feature and retire the redundant patch.
 | --- | --- |
 | `dev` | Unmodified mirror of upstream/dev; fast-forward only |
 | `feat/custom-fonts` | Feature implementation, tests, translations and parity docs; no distribution branding or release configuration |
-| `release/nerd-fonts-mvp` | Integrates the feature; owns the unofficial app identity, release docs and fork-specific CI |
+| `release` | Integrates the feature; owns the unofficial app identity, release docs and fork-specific CI |
 
 The upstream remote is read-only by convention. Never push to it. Keep published
 history intact; integrate new upstream commits into the feature branch with a
@@ -37,10 +37,14 @@ the clean feature diff and test results, not the distribution branch.
 
 ## Build and verification
 
-Follow the upstream AGENTS.md rules for application code. The fork-specific build
-workflow only runs on the distribution branch and produces unsigned artifacts.
-It has read-only repository permissions and no signing credentials or publication
-step. Keep upstream automation on the mirror inactive; do not enable or dispatch
+Follow the upstream AGENTS.md rules for application code. The fork-specific workflow runs only on the distribution branch. Push builds
+run checks and produce unsigned artifacts with read-only permissions. A manual
+dispatch with a nonempty release_version first runs the same checks, then requests
+approval in the protected release environment before signing in a separate runner.
+The signing job has read-only repository permissions, never checks out or executes
+repository code, and checks the exact build digest, package identity, version and
+signing certificate. A separate job without signing credentials creates a draft
+prerelease; review and publish that draft manually. Keep upstream automation on the mirror inactive; do not enable or dispatch
 its release workflow in the fork. The standard runner and fork workflow must be
 validated on GitHub before relying on them.
 
@@ -49,6 +53,23 @@ Run `./gradlew :app:assembleRelease :app:lintRelease` with explicit
 `OC_VERSION_CODE` and `OC_VERSION_NAME` for release verification.
 Run the native checks documented in [core/src/androidTest](../core/src/androidTest/README.md).
 The native runner contains synthetic test fixtures, not production assets.
+
+## Cloud release workflow
+
+Open Actions > Fork build > Run workflow on the release branch. Enter a version
+name (for example 0.1.1-fork.1). An empty version runs CI only. Approve the signing
+deployment after inspecting the source revision and build result. The workflow
+uses versionCode 1000 + the workflow run number; do not reset this counter or
+publish an older draft over a newer version. Re-running a published build must not
+replace its assets. Inspect the signed APK and draft release notes, then publish
+the draft as an experimental prerelease.
+
+The release environment permits only the release branch, requires a reviewer,
+and disallows administrator bypass. Its only signing secrets are
+ANDROID_KEYSTORE_BASE64 and ANDROID_KEYSTORE_PASSWORD. Never expose them to
+build jobs, pull requests, or the publication job. Keep a local encrypted backup
+of the original key and password. Do not approve unreviewed workflow changes.
+A signing certificate change requires an explicit migration plan.
 
 ## Local signing and distribution
 
@@ -65,7 +86,7 @@ test reports and R8 mapping locally. Do not include private diagnostic data in p
 artifacts.
 
 Use the same package ID and certificate for all updates. Increase versionCode for
-each public release. The version name should identify the fork version and the release
+each public release; prefer the cloud workflow counter to avoid collisions. The version name should identify the fork version and the release
 notes should identify the upstream revision. Treat unsigned CI artifacts as build
 outputs, not trusted installable releases.
 

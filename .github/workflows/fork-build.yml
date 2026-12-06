@@ -2,28 +2,50 @@ name: Fork build
 
 on:
   push:
-    branches: [release/nerd-fonts-mvp]
+    branches: [release]
   workflow_dispatch:
+    inputs:
+      release_version:
+        description: "Version name for a signed draft release (leave empty for CI only)"
+        type: string
+        required: false
+        default: ""
 
 permissions:
   contents: read
 
 concurrency:
   group: fork-build-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   check:
-    if: github.repository == 'eugene-reim/opencode-android' && github.ref == 'refs/heads/release/nerd-fonts-mvp'
+    if: github.repository == 'eugene-reim/opencode-android' && github.ref == 'refs/heads/release'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
-    env:
-      OC_VERSION_CODE: '1'
-      OC_VERSION_NAME: 0.1.0-unsigned-ci
+    outputs:
+      version_name: ${{ steps.version.outputs.name }}
+      version_code: ${{ steps.version.outputs.code }}
+      artifact: ${{ steps.record.outputs.artifact }}
+      digest: ${{ steps.record.outputs.digest }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+
+      - name: Validate version
+        id: version
+        env:
+          REQUESTED_VERSION: ${{ inputs.release_version }}
+        run: |
+          set -euo pipefail
+          code=$((1000 + GITHUB_RUN_NUMBER))
+          name="$REQUESTED_VERSION"
+          if [[ -z "$name" ]]; then name="0.1.0-unsigned-ci.$GITHUB_RUN_NUMBER"; fi
+          [[ "$name" =~ ^[0-9][A-Za-z0-9.-]{0,63}$ ]]
+          (( code <= 2100000000 ))
+          printf 'name=%s\ncode=%s\n' "$name" "$code" >> "$GITHUB_OUTPUT"
+          printf 'OC_VERSION_NAME=%s\nOC_VERSION_CODE=%s\n' "$name" "$code" >> "$GITHUB_ENV"
 
       - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
         with:
@@ -48,15 +70,18 @@ jobs:
         run: ./gradlew :app:assembleRelease :app:lintRelease
 
       - name: Record build provenance
+        id: record
         run: |
+          set -euo pipefail
           cd app/build/outputs/apk/release
           test -s app-release-unsigned.apk
           sha256sum app-release-unsigned.apk > SHA256SUMS
           printf '%s\n' "$GITHUB_SHA" > source-commit.txt
+          printf 'digest=%s\nartifact=unsigned-%s-%s\n' "$(cut -d' ' -f1 SHA256SUMS)" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: unsigned-fork-${{ github.sha }}
+          name: ${{ steps.record.outputs.artifact }}
           path: |
             app/build/outputs/apk/release/app-release-unsigned.apk
             app/build/outputs/apk/release/SHA256SUMS
@@ -67,8 +92,127 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: failure()
         with:
-          name: fork-check-reports-${{ github.sha }}
+          name: fork-check-reports-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             **/build/reports/
             **/build/test-results/
           retention-days: 7
+
+  sign:
+    needs: check
+    if: github.event_name == 'workflow_dispatch' && inputs.release_version != '' && github.repository == 'eugene-reim/opencode-android' && github.ref == 'refs/heads/release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: release
+    permissions:
+      contents: read
+    outputs:
+      artifact: ${{ steps.sign.outputs.artifact }}
+      digest: ${{ steps.sign.outputs.digest }}
+      filename: ${{ steps.sign.outputs.filename }}
+    steps:
+      # No source checkout, Gradle execution or repository write token in this job.
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ${{ needs.check.outputs.artifact }}
+          path: unsigned
+
+      - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
+        with:
+          packages: build-tools;37.0.0
+
+      - name: Verify and sign APK
+        id: sign
+        shell: bash
+        env:
+          EXPECTED_DIGEST: ${{ needs.check.outputs.digest }}
+          VERSION_NAME: ${{ needs.check.outputs.version_name }}
+          VERSION_CODE: ${{ needs.check.outputs.version_code }}
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          [[ "$EXPECTED_DIGEST" =~ ^[a-f0-9]{64}$ ]]
+          [[ "$VERSION_NAME" =~ ^[0-9][A-Za-z0-9.-]{0,63}$ ]]
+          [[ "$VERSION_CODE" =~ ^[1-9][0-9]*$ ]]
+          test "$(cat unsigned/source-commit.txt)" = "$GITHUB_SHA"
+          printf '%s  %s\n' "$EXPECTED_DIGEST" unsigned/app-release-unsigned.apk | sha256sum -c -
+          tools="$ANDROID_HOME/build-tools/37.0.0"
+          badging=$("$tools/aapt" dump badging unsigned/app-release-unsigned.apk)
+          grep -Fq "package: name='ai.opencode.mobilecode.nerdfonts' versionCode='$VERSION_CODE' versionName='$VERSION_NAME'" <<< "$badging"
+          ! grep -q '^application-debuggable' <<< "$badging"
+          test -n "$ANDROID_KEYSTORE_BASE64"
+          test -n "$ANDROID_KEYSTORE_PASSWORD"
+          keys=$(mktemp -d "$RUNNER_TEMP/fork-sign.XXXXXXXX")
+          trap 'rm -rf -- "$keys"' EXIT
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$keys/key.p12"
+          printf '%s\n' "$ANDROID_KEYSTORE_PASSWORD" > "$keys/password"
+          unset ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD
+          mkdir signed
+          filename="opencode-fork-$VERSION_NAME-$VERSION_CODE.apk"
+          "$tools/zipalign" -P 16 -f 4 unsigned/app-release-unsigned.apk "$keys/aligned.apk"
+          "$tools/apksigner" sign --ks "$keys/key.p12" --ks-type PKCS12 --ks-key-alias nerdfonts \
+            --ks-pass "file:$keys/password" --v4-signing-enabled false --out "signed/$filename" "$keys/aligned.apk"
+          certs=$("$tools/apksigner" verify --verbose --print-certs "signed/$filename")
+          grep -Eq '^Number of signers: 1$' <<< "$certs"
+          grep -Eq '^.*certificate SHA-256 digest: 5795ca6aa862a898bc8eada7d3e1b5b740bbbe45526b104273304dea58f836a9$' <<< "$certs"
+          "$tools/zipalign" -c -P 16 4 "signed/$filename"
+          cd signed
+          sha256sum "$filename" > "$filename.sha256"
+          printf '%s\n' "$GITHUB_SHA" > source-commit.txt
+          printf 'filename=%s\ndigest=%s\nartifact=signed-%s-%s\n' "$filename" "$(cut -d' ' -f1 "$filename.sha256")" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ steps.sign.outputs.artifact }}
+          path: signed/
+          if-no-files-found: error
+          retention-days: 7
+
+  draft-release:
+    needs: [check, sign]
+    if: github.event_name == 'workflow_dispatch' && inputs.release_version != '' && github.repository == 'eugene-reim/opencode-android' && github.ref == 'refs/heads/release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ${{ needs.sign.outputs.artifact }}
+          path: signed
+
+      - name: Create reviewed-build draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION_NAME: ${{ needs.check.outputs.version_name }}
+          VERSION_CODE: ${{ needs.check.outputs.version_code }}
+          FILENAME: ${{ needs.sign.outputs.filename }}
+          EXPECTED_DIGEST: ${{ needs.sign.outputs.digest }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION_NAME" =~ ^[0-9][A-Za-z0-9.-]{0,63}$ ]]
+          [[ "$VERSION_CODE" =~ ^[1-9][0-9]*$ ]]
+          [[ "$EXPECTED_DIGEST" =~ ^[a-f0-9]{64}$ ]]
+          test "$FILENAME" = "opencode-fork-$VERSION_NAME-$VERSION_CODE.apk"
+          cd signed
+          test "$(cat source-commit.txt)" = "$GITHUB_SHA"
+          printf '%s  %s\n' "$EXPECTED_DIGEST" "$FILENAME" | sha256sum -c -
+          sha256sum "$FILENAME" > "$FILENAME.sha256"
+          tag="fork-build-$VERSION_CODE"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite."
+            exit 1
+          fi
+          # Never move an existing tag. A new draft is bound to the exact built commit.
+          if gh api "repos/$GH_REPO/git/ref/tags/$tag" >/dev/null 2>&1; then
+            echo "Tag already exists; refusing to reuse."
+            exit 1
+          fi
+          printf 'Unofficial experimental OpenCode Android fork.\n\nVersion: %s (%s)\nSource: %s\nCI: %s/%s/actions/runs/%s\n\nReview release notes and validate installation before publishing.\n' \
+            "$VERSION_NAME" "$VERSION_CODE" "$GITHUB_SHA" "$GITHUB_SERVER_URL" "$GH_REPO" "$GITHUB_RUN_ID" > release-notes.md
+          gh release create "$tag" "$FILENAME" "$FILENAME.sha256" --target "$GITHUB_SHA" --draft --prerelease --latest=false --title "OpenCode fork $VERSION_NAME" --notes-file release-notes.md
+          gh release view "$tag" --json isDraft,isPrerelease,targetCommitish,assets > release.json
+          python3 -c 'import json,os; r=json.load(open("release.json")); assert r["isDraft"] and r["isPrerelease"] and r["targetCommitish"]==os.environ["GITHUB_SHA"]; a={v["name"]:v for v in r["assets"]}; assert set(a)=={os.environ["FILENAME"],os.environ["FILENAME"]+".sha256"}; assert a[os.environ["FILENAME"]]["digest"]=="sha256:"+os.environ["EXPECTED_DIGEST"]'
