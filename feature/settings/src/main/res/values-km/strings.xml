@@ -232,4 +232,18 @@
     <string name="settings_pairing_computer_hint">នៅលើកុំព្យូទ័រ បើកការកំណត់ → កំពុងផ្គូផ្គង របស់ OpenCode ឬដំណើរការ %1$s ក្នុងស្ថានីយ។</string>
     <string name="settings_symbol_font_expanded">បានពង្រីក</string>
     <string name="settings_symbol_font_collapsed">បានបង្រួម</string>
+    <string name="settings_symbol_fonts_title">ពុម្ពអក្សរ</string>
+    <string name="settings_symbol_font_title">ពុម្ពអក្សរនិមិត្តសញ្ញាបន្ថែម</string>
+    <string name="settings_symbol_font_description">បង្ហាញរូបតំណាងបន្ថែមដោយមិនផ្លាស់ប្ដូរអត្ថបទធម្មតា។ ជ្រើសរើសឯកសារ TTF ឬ OTF។</string>
+    <string name="settings_symbol_font_none">មិនទាន់កំណត់</string>
+    <string name="settings_symbol_font_choose">ជ្រើសរើសឯកសារពុម្ពអក្សរ</string>
+    <string name="settings_symbol_font_loading">កំពុងផ្ទុកពុម្ពអក្សរ…</string>
+    <string name="settings_symbol_font_preview">មើលជាមុន</string>
+    <string name="settings_symbol_font_advanced">ការកំណត់កម្រិតខ្ពស់</string>
+    <string name="settings_symbol_font_prefer">ផ្ដល់អាទិភាពដល់និមិត្តសញ្ញាបន្ថែម</string>
+    <string name="settings_symbol_font_fit">តម្រឹមនិមិត្តសញ្ញាក្នុងអត្ថបទដែលមានទទឹងថេរ</string>
+    <string name="settings_symbol_font_invalid">មិនអាចផ្ទុកពុម្ពអក្សរនេះបានទេ។ ជ្រើសរើសឯកសារ TTF ឬ OTF ដែលត្រឹមត្រូវ។</string>
+    <string name="settings_symbol_font_too_large">ឯកសារពុម្ពអក្សរធំជាង 32 MiB។</string>
+    <string name="settings_symbol_font_unreadable">មិនអាចអានឯកសារពុម្ពអក្សរនេះបានទេ។</string>
+    <string name="settings_symbol_font_unavailable">ពុម្ពអក្សរដែលបានរក្សាទុកមិនអាចប្រើបានទេ។ ជ្រើសរើសឯកសារម្ដងទៀត ឬយកពុម្ពអក្សរចេញ។</string>
 </resources>

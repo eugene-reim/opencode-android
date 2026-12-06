@@ -236,4 +236,18 @@
     <string name="settings_pairing_computer_hint">በኮምፒውተርዎ ላይ የOpenCode ቅንብሮች → ማጣመር ይክፈቱ፣ ወይም በተርሚናል ውስጥ %1$s ያሂዱ።</string>
     <string name="settings_symbol_font_expanded">ተዘርግቷል</string>
     <string name="settings_symbol_font_collapsed">ተሰብስቧል</string>
+    <string name="settings_symbol_fonts_title">ቅርጸ ቁምፊዎች</string>
+    <string name="settings_symbol_font_title">ተጨማሪ የምልክት ቅርጸ ቁምፊ</string>
+    <string name="settings_symbol_font_description">መደበኛውን ጽሑፍ ሳይቀይሩ ተጨማሪ አዶዎችን ያሳዩ። TTF ወይም OTF ፋይል ይምረጡ።</string>
+    <string name="settings_symbol_font_none">አልተዋቀረም</string>
+    <string name="settings_symbol_font_choose">የቅርጸ ቁምፊ ፋይል ይምረጡ</string>
+    <string name="settings_symbol_font_loading">ቅርጸ ቁምፊ በመጫን ላይ…</string>
+    <string name="settings_symbol_font_preview">ቅድመ እይታ</string>
+    <string name="settings_symbol_font_advanced">የላቁ ቅንብሮች</string>
+    <string name="settings_symbol_font_prefer">ለተጨማሪ ምልክቶች ቅድሚያ ይስጡ</string>
+    <string name="settings_symbol_font_fit">እኩል ስፋት ባለው ጽሑፍ ምልክቶችን አሰልፉ</string>
+    <string name="settings_symbol_font_invalid">ቅርጸ ቁምፊውን መጫን አልተቻለም። ትክክለኛ TTF ወይም OTF ፋይል ይምረጡ።</string>
+    <string name="settings_symbol_font_too_large">የቅርጸ ቁምፊ ፋይሉ ከ32 MiB ይበልጣል።</string>
+    <string name="settings_symbol_font_unreadable">የቅርጸ ቁምፊ ፋይሉን ማንበብ አልተቻለም።</string>
+    <string name="settings_symbol_font_unavailable">የተቀመጠው ቅርጸ ቁምፊ አይገኝም። ፋይሉን እንደገና ይምረጡ ወይም ቅርጸ ቁምፊውን ያስወግዱ።</string>
 </resources>

@@ -236,4 +236,18 @@
     <string name="settings_pairing_computer_hint">ඔබේ පරිගණකයේ OpenCode හි සැකසීම් → යුගල කිරීම විවෘත කරන්න, නැතහොත් පර්යන්තයක %1$s ධාවනය කරන්න.</string>
     <string name="settings_symbol_font_expanded">දිග හැර ඇත</string>
     <string name="settings_symbol_font_collapsed">හකුළා ඇත</string>
+    <string name="settings_symbol_fonts_title">අකුරු රටා</string>
+    <string name="settings_symbol_font_title">අමතර සංකේත අකුරු රටාව</string>
+    <string name="settings_symbol_font_description">සාමාන්‍ය පෙළ වෙනස් නොකර අමතර නිරූපක පෙන්වන්න. TTF හෝ OTF ගොනුවක් තෝරන්න.</string>
+    <string name="settings_symbol_font_none">වින්‍යාස කර නැත</string>
+    <string name="settings_symbol_font_choose">අකුරු රටා ගොනුව තෝරන්න</string>
+    <string name="settings_symbol_font_loading">අකුරු රටාව පූරණය වෙමින්…</string>
+    <string name="settings_symbol_font_preview">පෙරදසුන</string>
+    <string name="settings_symbol_font_advanced">උසස් සැකසුම්</string>
+    <string name="settings_symbol_font_prefer">අමතර සංකේතවලට ප්‍රමුඛතාව දෙන්න</string>
+    <string name="settings_symbol_font_fit">සමාන පළල ඇති පෙළෙහි සංකේත පෙළගස්වන්න</string>
+    <string name="settings_symbol_font_invalid">මෙම අකුරු රටාව පූරණය කළ නොහැකි විය. වලංගු TTF හෝ OTF ගොනුවක් තෝරන්න.</string>
+    <string name="settings_symbol_font_too_large">අකුරු රටා ගොනුව 32 MiB ට වඩා විශාලය.</string>
+    <string name="settings_symbol_font_unreadable">මෙම අකුරු රටා ගොනුව කියවිය නොහැකි විය.</string>
+    <string name="settings_symbol_font_unavailable">සුරැකි අකුරු රටාව ලබාගත නොහැක. ගොනුව නැවත තෝරන්න හෝ අකුරු රටාව ඉවත් කරන්න.</string>
 </resources>

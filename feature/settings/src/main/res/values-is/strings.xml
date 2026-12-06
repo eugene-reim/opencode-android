@@ -236,4 +236,18 @@
     <string name="settings_pairing_computer_hint">Opnaðu Stillingar → Pörun í OpenCode á tölvunni þinni eða keyrðu %1$s í skel.</string>
     <string name="settings_symbol_font_expanded">Útvíkkað</string>
     <string name="settings_symbol_font_collapsed">Samandregið</string>
+    <string name="settings_symbol_fonts_title">Leturgerðir</string>
+    <string name="settings_symbol_font_title">Viðbótarleturgerð fyrir tákn</string>
+    <string name="settings_symbol_font_description">Sýndu fleiri táknmyndir án þess að breyta venjulegum texta. Veldu TTF- eða OTF-skrá.</string>
+    <string name="settings_symbol_font_none">Ekki stillt</string>
+    <string name="settings_symbol_font_choose">Velja leturskrá</string>
+    <string name="settings_symbol_font_loading">Hleð leturgerð…</string>
+    <string name="settings_symbol_font_preview">Forskoðun</string>
+    <string name="settings_symbol_font_advanced">Ítarlegar stillingar</string>
+    <string name="settings_symbol_font_prefer">Gefa viðbótartáknum forgang</string>
+    <string name="settings_symbol_font_fit">Jafna tákn í texta með jafnvíðu letri</string>
+    <string name="settings_symbol_font_invalid">Ekki tókst að hlaða leturgerðinni. Veldu gilda TTF- eða OTF-skrá.</string>
+    <string name="settings_symbol_font_too_large">Leturskráin er stærri en 32 MiB.</string>
+    <string name="settings_symbol_font_unreadable">Ekki tókst að lesa leturskrána.</string>
+    <string name="settings_symbol_font_unavailable">Vistaða leturgerðin er ekki tiltæk. Veldu skrána aftur eða fjarlægðu leturgerðina.</string>
 </resources>

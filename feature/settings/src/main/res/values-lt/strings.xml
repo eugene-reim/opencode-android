@@ -244,4 +244,18 @@
     <string name="settings_pairing_computer_hint">Kompiuteryje atidarykite OpenCode nustatymus → Susiejimas arba terminale paleiskite %1$s.</string>
     <string name="settings_symbol_font_expanded">Išskleista</string>
     <string name="settings_symbol_font_collapsed">Sutraukta</string>
+    <string name="settings_symbol_fonts_title">Šriftai</string>
+    <string name="settings_symbol_font_title">Papildomas simbolių šriftas</string>
+    <string name="settings_symbol_font_description">Rodykite papildomas piktogramas nekeisdami įprasto teksto. Pasirinkite TTF arba OTF failą.</string>
+    <string name="settings_symbol_font_none">Nesukonfigūruota</string>
+    <string name="settings_symbol_font_choose">Pasirinkti šrifto failą</string>
+    <string name="settings_symbol_font_loading">Įkeliamas šriftas…</string>
+    <string name="settings_symbol_font_preview">Peržiūra</string>
+    <string name="settings_symbol_font_advanced">Išplėstiniai nustatymai</string>
+    <string name="settings_symbol_font_prefer">Teikti pirmenybę papildomiems simboliams</string>
+    <string name="settings_symbol_font_fit">Lygiuoti simbolius fiksuoto pločio tekste</string>
+    <string name="settings_symbol_font_invalid">Nepavyko įkelti šrifto. Pasirinkite tinkamą TTF arba OTF failą.</string>
+    <string name="settings_symbol_font_too_large">Šrifto failas didesnis nei 32 MiB.</string>
+    <string name="settings_symbol_font_unreadable">Nepavyko perskaityti šrifto failo.</string>
+    <string name="settings_symbol_font_unavailable">Išsaugotas šriftas nepasiekiamas. Iš naujo pasirinkite failą arba pašalinkite šriftą.</string>
 </resources>

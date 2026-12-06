@@ -236,4 +236,18 @@
     <string name="settings_pairing_computer_hint">Kompyuteringizda OpenCode ichida Sozlamalar → Juftlash bo‘limini oching yoki terminalda %1$s buyrug‘ini bajaring.</string>
     <string name="settings_symbol_font_expanded">Kengaytirilgan</string>
     <string name="settings_symbol_font_collapsed">Yig\'ilgan</string>
+    <string name="settings_symbol_fonts_title">Shriftlar</string>
+    <string name="settings_symbol_font_title">Qo‘shimcha belgilar shrifti</string>
+    <string name="settings_symbol_font_description">Oddiy matnni o‘zgartirmasdan qo‘shimcha ikonalarni ko‘rsating. TTF yoki OTF faylini tanlang.</string>
+    <string name="settings_symbol_font_none">Sozlanmagan</string>
+    <string name="settings_symbol_font_choose">Shrift faylini tanlash</string>
+    <string name="settings_symbol_font_loading">Shrift yuklanmoqda…</string>
+    <string name="settings_symbol_font_preview">Oldindan ko‘rish</string>
+    <string name="settings_symbol_font_advanced">Kengaytirilgan sozlamalar</string>
+    <string name="settings_symbol_font_prefer">Qo‘shimcha belgilarga ustunlik berish</string>
+    <string name="settings_symbol_font_fit">Bir xil kenglikdagi matnda belgilarni tekislash</string>
+    <string name="settings_symbol_font_invalid">Shriftni yuklab bo‘lmadi. Yaroqli TTF yoki OTF faylini tanlang.</string>
+    <string name="settings_symbol_font_too_large">Shrift fayli 32 MiB dan katta.</string>
+    <string name="settings_symbol_font_unreadable">Shrift faylini o‘qib bo‘lmadi.</string>
+    <string name="settings_symbol_font_unavailable">Saqlangan shrift mavjud emas. Faylni qayta tanlang yoki shriftni olib tashlang.</string>
 </resources>

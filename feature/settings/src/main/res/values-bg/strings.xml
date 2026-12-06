@@ -236,4 +236,18 @@
     <string name="settings_pairing_computer_hint">На компютъра отворете Настройки → Сдвояване в OpenCode или изпълнете %1$s в терминал.</string>
     <string name="settings_symbol_font_expanded">Разгънато</string>
     <string name="settings_symbol_font_collapsed">Свито</string>
+    <string name="settings_symbol_fonts_title">Шрифтове</string>
+    <string name="settings_symbol_font_title">Допълнителен шрифт за символи</string>
+    <string name="settings_symbol_font_description">Показвайте допълнителни икони, без да променяте обикновения текст. Изберете TTF или OTF файл.</string>
+    <string name="settings_symbol_font_none">Не е настроен</string>
+    <string name="settings_symbol_font_choose">Избор на файл с шрифт</string>
+    <string name="settings_symbol_font_loading">Зареждане на шрифт…</string>
+    <string name="settings_symbol_font_preview">Преглед</string>
+    <string name="settings_symbol_font_advanced">Разширени настройки</string>
+    <string name="settings_symbol_font_prefer">Предпочитане на допълнителните символи</string>
+    <string name="settings_symbol_font_fit">Подравняване на символите в текст с фиксирана ширина</string>
+    <string name="settings_symbol_font_invalid">Шрифтът не можа да се зареди. Изберете валиден TTF или OTF файл.</string>
+    <string name="settings_symbol_font_too_large">Файлът с шрифт е по-голям от 32 MiB.</string>
+    <string name="settings_symbol_font_unreadable">Файлът с шрифт не можа да се прочете.</string>
+    <string name="settings_symbol_font_unavailable">Запазеният шрифт не е достъпен. Изберете файла отново или премахнете шрифта.</string>
 </resources>

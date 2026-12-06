@@ -232,4 +232,18 @@
     <string name="settings_pairing_computer_hint">Di komputer Anda, buka Pengaturan → Pemasangan di OpenCode, atau jalankan %1$s di terminal.</string>
     <string name="settings_symbol_font_expanded">Dibentangkan</string>
     <string name="settings_symbol_font_collapsed">Diciutkan</string>
+    <string name="settings_symbol_fonts_title">Font</string>
+    <string name="settings_symbol_font_title">Font simbol tambahan</string>
+    <string name="settings_symbol_font_description">Tampilkan ikon tambahan tanpa mengubah teks biasa. Pilih file TTF atau OTF.</string>
+    <string name="settings_symbol_font_none">Belum dikonfigurasi</string>
+    <string name="settings_symbol_font_choose">Pilih file font</string>
+    <string name="settings_symbol_font_loading">Memuat font…</string>
+    <string name="settings_symbol_font_preview">Pratinjau</string>
+    <string name="settings_symbol_font_advanced">Setelan lanjutan</string>
+    <string name="settings_symbol_font_prefer">Utamakan simbol tambahan</string>
+    <string name="settings_symbol_font_fit">Ratakan simbol dalam teks monospace</string>
+    <string name="settings_symbol_font_invalid">Font tidak dapat dimuat. Pilih file TTF atau OTF yang valid.</string>
+    <string name="settings_symbol_font_too_large">Ukuran file font melebihi 32 MiB.</string>
+    <string name="settings_symbol_font_unreadable">File font tidak dapat dibaca.</string>
+    <string name="settings_symbol_font_unavailable">Font yang disimpan tidak tersedia. Pilih kembali file atau hapus font.</string>
 </resources>

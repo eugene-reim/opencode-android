@@ -232,4 +232,18 @@
     <string name="settings_pairing_computer_hint">ໃນຄອມພິວເຕີ ເປີດການຕັ້ງຄ່າຂອງ OpenCode → ການຈັບຄູ່ ຫຼື ແລ່ນ %1$s ໃນສະຖານີ.</string>
     <string name="settings_symbol_font_expanded">ຂະຫຍາຍແລ້ວ</string>
     <string name="settings_symbol_font_collapsed">ຫຍໍ້ແລ້ວ</string>
+    <string name="settings_symbol_fonts_title">ຟອນ</string>
+    <string name="settings_symbol_font_title">ຟອນສັນຍາລັກເພີ່ມເຕີມ</string>
+    <string name="settings_symbol_font_description">ສະແດງໄອຄອນເພີ່ມເຕີມໂດຍບໍ່ປ່ຽນຂໍ້ຄວາມປົກກະຕິ. ເລືອກໄຟລ໌ TTF ຫຼື OTF.</string>
+    <string name="settings_symbol_font_none">ຍັງບໍ່ໄດ້ຕັ້ງຄ່າ</string>
+    <string name="settings_symbol_font_choose">ເລືອກໄຟລ໌ຟອນ</string>
+    <string name="settings_symbol_font_loading">ກຳລັງໂຫຼດຟອນ…</string>
+    <string name="settings_symbol_font_preview">ຕົວຢ່າງ</string>
+    <string name="settings_symbol_font_advanced">ການຕັ້ງຄ່າຂັ້ນສູງ</string>
+    <string name="settings_symbol_font_prefer">ໃຫ້ບູລິມະສິດສັນຍາລັກເພີ່ມເຕີມ</string>
+    <string name="settings_symbol_font_fit">ຈັດແນວສັນຍາລັກໃນຂໍ້ຄວາມທີ່ມີຄວາມກວ້າງຄົງທີ່</string>
+    <string name="settings_symbol_font_invalid">ບໍ່ສາມາດໂຫຼດຟອນນີ້ໄດ້. ເລືອກໄຟລ໌ TTF ຫຼື OTF ທີ່ຖືກຕ້ອງ.</string>
+    <string name="settings_symbol_font_too_large">ໄຟລ໌ຟອນໃຫຍ່ກວ່າ 32 MiB.</string>
+    <string name="settings_symbol_font_unreadable">ບໍ່ສາມາດອ່ານໄຟລ໌ຟອນນີ້ໄດ້.</string>
+    <string name="settings_symbol_font_unavailable">ຟອນທີ່ບັນທຶກໄວ້ບໍ່ສາມາດໃຊ້ໄດ້. ເລືອກໄຟລ໌ອີກຄັ້ງ ຫຼື ລຶບຟອນອອກ.</string>
 </resources>

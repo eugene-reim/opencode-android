@@ -244,4 +244,18 @@
     <string name="settings_pairing_computer_hint">Na počítači otvorte v OpenCode Nastavenia → Párovanie alebo spustite %1$s v termináli.</string>
     <string name="settings_symbol_font_expanded">Rozbalené</string>
     <string name="settings_symbol_font_collapsed">Zbalené</string>
+    <string name="settings_symbol_fonts_title">Písma</string>
+    <string name="settings_symbol_font_title">Doplnkové písmo symbolov</string>
+    <string name="settings_symbol_font_description">Zobrazujte ďalšie ikony bez zmeny bežného textu. Vyberte súbor TTF alebo OTF.</string>
+    <string name="settings_symbol_font_none">Nenastavené</string>
+    <string name="settings_symbol_font_choose">Vybrať súbor písma</string>
+    <string name="settings_symbol_font_loading">Načítava sa písmo…</string>
+    <string name="settings_symbol_font_preview">Ukážka</string>
+    <string name="settings_symbol_font_advanced">Rozšírené nastavenia</string>
+    <string name="settings_symbol_font_prefer">Uprednostniť doplnkové symboly</string>
+    <string name="settings_symbol_font_fit">Zarovnať symboly v texte s pevnou šírkou znakov</string>
+    <string name="settings_symbol_font_invalid">Toto písmo sa nepodarilo načítať. Vyberte platný súbor TTF alebo OTF.</string>
+    <string name="settings_symbol_font_too_large">Súbor písma je väčší ako 32 MiB.</string>
+    <string name="settings_symbol_font_unreadable">Súbor písma sa nepodarilo prečítať.</string>
+    <string name="settings_symbol_font_unavailable">Uložené písmo nie je dostupné. Vyberte súbor znova alebo písmo odstráňte.</string>
 </resources>

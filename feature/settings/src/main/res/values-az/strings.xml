@@ -236,4 +236,18 @@
     <string name="settings_pairing_computer_hint">Kompüterinizdə OpenCode tətbiqində Tənzimləmələr → Cütləşdirmə bölməsini açın və ya terminalda %1$s əmrini işlədin.</string>
     <string name="settings_symbol_font_expanded">Genişləndirilib</string>
     <string name="settings_symbol_font_collapsed">Yığılıb</string>
+    <string name="settings_symbol_fonts_title">Şriftlər</string>
+    <string name="settings_symbol_font_title">Əlavə simvol şrifti</string>
+    <string name="settings_symbol_font_description">Adi mətni dəyişmədən əlavə nişanları göstərin. TTF və ya OTF faylı seçin.</string>
+    <string name="settings_symbol_font_none">Quraşdırılmayıb</string>
+    <string name="settings_symbol_font_choose">Şrift faylını seçin</string>
+    <string name="settings_symbol_font_loading">Şrift yüklənir…</string>
+    <string name="settings_symbol_font_preview">Önizləmə</string>
+    <string name="settings_symbol_font_advanced">Əlavə ayarlar</string>
+    <string name="settings_symbol_font_prefer">Əlavə simvollara üstünlük verin</string>
+    <string name="settings_symbol_font_fit">Sabit enli mətndə simvolları hizalayın</string>
+    <string name="settings_symbol_font_invalid">Şrifti yükləmək mümkün olmadı. Etibarlı TTF və ya OTF faylı seçin.</string>
+    <string name="settings_symbol_font_too_large">Şrift faylı 32 MiB-dan böyükdür.</string>
+    <string name="settings_symbol_font_unreadable">Şrift faylını oxumaq mümkün olmadı.</string>
+    <string name="settings_symbol_font_unavailable">Saxlanmış şrift əlçatan deyil. Faylı yenidən seçin və ya şrifti silin.</string>
 </resources>

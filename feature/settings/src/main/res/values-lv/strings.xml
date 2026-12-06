@@ -240,4 +240,18 @@
     <string name="settings_pairing_computer_hint">Datorā atver OpenCode sadaļu Iestatījumi → Savienošana pārī vai terminālī palaid %1$s.</string>
     <string name="settings_symbol_font_expanded">Izvērsts</string>
     <string name="settings_symbol_font_collapsed">Sakļauts</string>
+    <string name="settings_symbol_fonts_title">Fonti</string>
+    <string name="settings_symbol_font_title">Papildu simbolu fonts</string>
+    <string name="settings_symbol_font_description">Rādiet papildu ikonas, nemainot parasto tekstu. Izvēlieties TTF vai OTF failu.</string>
+    <string name="settings_symbol_font_none">Nav konfigurēts</string>
+    <string name="settings_symbol_font_choose">Izvēlēties fonta failu</string>
+    <string name="settings_symbol_font_loading">Notiek fonta ielāde…</string>
+    <string name="settings_symbol_font_preview">Priekšskatījums</string>
+    <string name="settings_symbol_font_advanced">Papildu iestatījumi</string>
+    <string name="settings_symbol_font_prefer">Dot priekšroku papildu simboliem</string>
+    <string name="settings_symbol_font_fit">Līdzināt simbolus vienāda platuma tekstā</string>
+    <string name="settings_symbol_font_invalid">Neizdevās ielādēt fontu. Izvēlieties derīgu TTF vai OTF failu.</string>
+    <string name="settings_symbol_font_too_large">Fonta fails ir lielāks par 32 MiB.</string>
+    <string name="settings_symbol_font_unreadable">Neizdevās nolasīt fonta failu.</string>
+    <string name="settings_symbol_font_unavailable">Saglabātais fonts nav pieejams. Izvēlieties failu vēlreiz vai noņemiet fontu.</string>
 </resources>

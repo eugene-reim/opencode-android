@@ -236,4 +236,18 @@
     <string name="settings_pairing_computer_hint">Bilgisayarınızda OpenCode\'un Ayarlar → Eşleştirme bölümünü açın veya terminalde %1$s komutunu çalıştırın.</string>
     <string name="settings_symbol_font_expanded">Genişletildi</string>
     <string name="settings_symbol_font_collapsed">Daraltıldı</string>
+    <string name="settings_symbol_fonts_title">Yazı tipleri</string>
+    <string name="settings_symbol_font_title">Ek simge yazı tipi</string>
+    <string name="settings_symbol_font_description">Normal metni değiştirmeden ek simgeler görüntüle. Bir TTF veya OTF dosyası seç.</string>
+    <string name="settings_symbol_font_none">Yapılandırılmadı</string>
+    <string name="settings_symbol_font_choose">Yazı tipi dosyası seç</string>
+    <string name="settings_symbol_font_loading">Yazı tipi yükleniyor…</string>
+    <string name="settings_symbol_font_preview">Önizleme</string>
+    <string name="settings_symbol_font_advanced">Gelişmiş ayarlar</string>
+    <string name="settings_symbol_font_prefer">Ek simgeleri tercih et</string>
+    <string name="settings_symbol_font_fit">Eş aralıklı metinde simgeleri hizala</string>
+    <string name="settings_symbol_font_invalid">Bu yazı tipi yüklenemedi. Geçerli bir TTF veya OTF dosyası seç.</string>
+    <string name="settings_symbol_font_too_large">Yazı tipi dosyası 32 MiB boyutunu aşıyor.</string>
+    <string name="settings_symbol_font_unreadable">Bu yazı tipi dosyası okunamadı.</string>
+    <string name="settings_symbol_font_unavailable">Kaydedilen yazı tipi kullanılamıyor. Dosyayı yeniden seç veya yazı tipini kaldır.</string>
 </resources>

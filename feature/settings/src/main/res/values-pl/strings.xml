@@ -244,4 +244,18 @@
     <string name="settings_pairing_computer_hint">Na komputerze otwórz Ustawienia → Parowanie w OpenCode lub uruchom %1$s w terminalu.</string>
     <string name="settings_symbol_font_expanded">Rozwinięte</string>
     <string name="settings_symbol_font_collapsed">Zwinięte</string>
+    <string name="settings_symbol_fonts_title">Czcionki</string>
+    <string name="settings_symbol_font_title">Dodatkowa czcionka symboli</string>
+    <string name="settings_symbol_font_description">Wyświetlaj dodatkowe ikony bez zmiany zwykłego tekstu. Wybierz plik TTF lub OTF.</string>
+    <string name="settings_symbol_font_none">Nie skonfigurowano</string>
+    <string name="settings_symbol_font_choose">Wybierz plik czcionki</string>
+    <string name="settings_symbol_font_loading">Wczytywanie czcionki…</string>
+    <string name="settings_symbol_font_preview">Podgląd</string>
+    <string name="settings_symbol_font_advanced">Ustawienia zaawansowane</string>
+    <string name="settings_symbol_font_prefer">Preferuj dodatkowe symbole</string>
+    <string name="settings_symbol_font_fit">Wyrównuj symbole w tekście o stałej szerokości znaków</string>
+    <string name="settings_symbol_font_invalid">Nie udało się wczytać tej czcionki. Wybierz prawidłowy plik TTF lub OTF.</string>
+    <string name="settings_symbol_font_too_large">Plik czcionki przekracza 32 MiB.</string>
+    <string name="settings_symbol_font_unreadable">Nie udało się odczytać tego pliku czcionki.</string>
+    <string name="settings_symbol_font_unavailable">Zapisana czcionka jest niedostępna. Wybierz plik ponownie lub usuń czcionkę.</string>
 </resources>

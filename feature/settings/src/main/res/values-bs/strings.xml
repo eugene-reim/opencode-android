@@ -240,4 +240,18 @@
     <string name="settings_pairing_computer_hint">Na računaru otvori Postavke → Uparivanje u aplikaciji OpenCode ili pokreni %1$s u terminalu.</string>
     <string name="settings_symbol_font_expanded">Prošireno</string>
     <string name="settings_symbol_font_collapsed">Sažeto</string>
+    <string name="settings_symbol_fonts_title">Fontovi</string>
+    <string name="settings_symbol_font_title">Dodatni font simbola</string>
+    <string name="settings_symbol_font_description">Prikažite dodatne ikone bez mijenjanja običnog teksta. Odaberite TTF ili OTF datoteku.</string>
+    <string name="settings_symbol_font_none">Nije postavljeno</string>
+    <string name="settings_symbol_font_choose">Odaberite datoteku fonta</string>
+    <string name="settings_symbol_font_loading">Učitavanje fonta…</string>
+    <string name="settings_symbol_font_preview">Pregled</string>
+    <string name="settings_symbol_font_advanced">Napredne postavke</string>
+    <string name="settings_symbol_font_prefer">Dajte prednost dodatnim simbolima</string>
+    <string name="settings_symbol_font_fit">Poravnajte simbole u tekstu fiksne širine</string>
+    <string name="settings_symbol_font_invalid">Font nije moguće učitati. Odaberite valjanu TTF ili OTF datoteku.</string>
+    <string name="settings_symbol_font_too_large">Datoteka fonta veća je od 32 MiB.</string>
+    <string name="settings_symbol_font_unreadable">Datoteku fonta nije moguće pročitati.</string>
+    <string name="settings_symbol_font_unavailable">Sačuvani font nije dostupan. Ponovo odaberite datoteku ili uklonite font.</string>
 </resources>

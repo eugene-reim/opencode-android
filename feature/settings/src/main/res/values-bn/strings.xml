@@ -236,4 +236,18 @@
     <string name="settings_pairing_computer_hint">কম্পিউটারে OpenCode-এর সেটিংস → পেয়ারিং খুলুন, অথবা টার্মিনালে %1$s চালান।</string>
     <string name="settings_symbol_font_expanded">প্রসারিত</string>
     <string name="settings_symbol_font_collapsed">সঙ্কুচিত</string>
+    <string name="settings_symbol_fonts_title">ফন্ট</string>
+    <string name="settings_symbol_font_title">অতিরিক্ত প্রতীক ফন্ট</string>
+    <string name="settings_symbol_font_description">সাধারণ লেখা পরিবর্তন না করে অতিরিক্ত আইকন দেখান। একটি TTF বা OTF ফাইল বেছে নিন।</string>
+    <string name="settings_symbol_font_none">কনফিগার করা হয়নি</string>
+    <string name="settings_symbol_font_choose">ফন্ট ফাইল বেছে নিন</string>
+    <string name="settings_symbol_font_loading">ফন্ট লোড হচ্ছে…</string>
+    <string name="settings_symbol_font_preview">পূর্বরূপ</string>
+    <string name="settings_symbol_font_advanced">উন্নত সেটিংস</string>
+    <string name="settings_symbol_font_prefer">অতিরিক্ত প্রতীককে অগ্রাধিকার দিন</string>
+    <string name="settings_symbol_font_fit">সমান প্রস্থের লেখায় প্রতীক সারিবদ্ধ করুন</string>
+    <string name="settings_symbol_font_invalid">এই ফন্টটি লোড করা যায়নি। একটি বৈধ TTF বা OTF ফাইল বেছে নিন।</string>
+    <string name="settings_symbol_font_too_large">ফন্ট ফাইলটি 32 MiB-এর চেয়ে বড়।</string>
+    <string name="settings_symbol_font_unreadable">এই ফন্ট ফাইলটি পড়া যায়নি।</string>
+    <string name="settings_symbol_font_unavailable">সংরক্ষিত ফন্টটি পাওয়া যাচ্ছে না। ফাইলটি আবার বেছে নিন অথবা ফন্টটি সরিয়ে দিন।</string>
 </resources>

@@ -232,4 +232,18 @@
     <string name="settings_pairing_computer_hint">Trên máy tính, mở Cài đặt → Ghép cặp trong OpenCode, hoặc chạy %1$s trong terminal.</string>
     <string name="settings_symbol_font_expanded">Đã mở rộng</string>
     <string name="settings_symbol_font_collapsed">Đã thu gọn</string>
+    <string name="settings_symbol_fonts_title">Phông chữ</string>
+    <string name="settings_symbol_font_title">Phông chữ ký hiệu bổ sung</string>
+    <string name="settings_symbol_font_description">Hiển thị thêm biểu tượng mà không thay đổi văn bản thông thường. Chọn tệp TTF hoặc OTF.</string>
+    <string name="settings_symbol_font_none">Chưa thiết lập</string>
+    <string name="settings_symbol_font_choose">Chọn tệp phông chữ</string>
+    <string name="settings_symbol_font_loading">Đang tải phông chữ…</string>
+    <string name="settings_symbol_font_preview">Xem trước</string>
+    <string name="settings_symbol_font_advanced">Cài đặt nâng cao</string>
+    <string name="settings_symbol_font_prefer">Ưu tiên ký hiệu bổ sung</string>
+    <string name="settings_symbol_font_fit">Căn chỉnh ký hiệu trong văn bản đơn cách</string>
+    <string name="settings_symbol_font_invalid">Không thể tải phông chữ này. Chọn tệp TTF hoặc OTF hợp lệ.</string>
+    <string name="settings_symbol_font_too_large">Tệp phông chữ lớn hơn 32 MiB.</string>
+    <string name="settings_symbol_font_unreadable">Không thể đọc tệp phông chữ này.</string>
+    <string name="settings_symbol_font_unavailable">Phông chữ đã lưu không khả dụng. Chọn lại tệp hoặc xóa phông chữ.</string>
 </resources>

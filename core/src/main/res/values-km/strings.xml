@@ -66,4 +66,5 @@
     <string name="core_this_device_name_tablet">ថេប្លេត</string>
     <string name="core_this_device_casual_name_phone">ទូរសព្ទ</string>
     <string name="core_this_device_casual_name_tablet">ថេប្លេត</string>
+    <string name="core_experiment_symbol_fonts_title">ពុម្ពអក្សរនិមិត្តសញ្ញាបន្ថែម</string>
 </resources>

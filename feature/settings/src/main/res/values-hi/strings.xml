@@ -236,4 +236,18 @@
     <string name="settings_pairing_computer_hint">कंप्यूटर पर OpenCode की सेटिंग्स → पेयरिंग खोलें, या टर्मिनल में %1$s चलाएँ।</string>
     <string name="settings_symbol_font_expanded">विस्तृत</string>
     <string name="settings_symbol_font_collapsed">संक्षिप्त</string>
+    <string name="settings_symbol_fonts_title">फ़ॉन्ट</string>
+    <string name="settings_symbol_font_title">अतिरिक्त प्रतीक फ़ॉन्ट</string>
+    <string name="settings_symbol_font_description">सामान्य टेक्स्ट को बदले बिना अतिरिक्त आइकन दिखाएँ। TTF या OTF फ़ाइल चुनें।</string>
+    <string name="settings_symbol_font_none">कॉन्फ़िगर नहीं किया गया</string>
+    <string name="settings_symbol_font_choose">फ़ॉन्ट फ़ाइल चुनें</string>
+    <string name="settings_symbol_font_loading">फ़ॉन्ट लोड हो रहा है…</string>
+    <string name="settings_symbol_font_preview">पूर्वावलोकन</string>
+    <string name="settings_symbol_font_advanced">उन्नत सेटिंग</string>
+    <string name="settings_symbol_font_prefer">अतिरिक्त प्रतीकों को प्राथमिकता दें</string>
+    <string name="settings_symbol_font_fit">समान चौड़ाई वाले टेक्स्ट में प्रतीकों को संरेखित करें</string>
+    <string name="settings_symbol_font_invalid">यह फ़ॉन्ट लोड नहीं हो सका। मान्य TTF या OTF फ़ाइल चुनें।</string>
+    <string name="settings_symbol_font_too_large">फ़ॉन्ट फ़ाइल 32 MiB से बड़ी है।</string>
+    <string name="settings_symbol_font_unreadable">यह फ़ॉन्ट फ़ाइल पढ़ी नहीं जा सकी।</string>
+    <string name="settings_symbol_font_unavailable">सहेजा गया फ़ॉन्ट उपलब्ध नहीं है। फ़ाइल फिर से चुनें या फ़ॉन्ट हटाएँ।</string>
 </resources>

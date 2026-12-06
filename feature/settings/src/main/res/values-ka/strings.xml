@@ -236,4 +236,18 @@
     <string name="settings_pairing_computer_hint">კომპიუტერზე გახსენით OpenCode-ის პარამეტრები → დაწყვილება, ან ტერმინალში გაუშვით %1$s.</string>
     <string name="settings_symbol_font_expanded">გაშლილი</string>
     <string name="settings_symbol_font_collapsed">ჩაკეცილი</string>
+    <string name="settings_symbol_fonts_title">შრიფტები</string>
+    <string name="settings_symbol_font_title">სიმბოლოების დამატებითი შრიფტი</string>
+    <string name="settings_symbol_font_description">აჩვენეთ დამატებითი ხატულები ჩვეულებრივი ტექსტის შეცვლის გარეშე. აირჩიეთ TTF ან OTF ფაილი.</string>
+    <string name="settings_symbol_font_none">არ არის დაყენებული</string>
+    <string name="settings_symbol_font_choose">შრიფტის ფაილის არჩევა</string>
+    <string name="settings_symbol_font_loading">შრიფტი იტვირთება…</string>
+    <string name="settings_symbol_font_preview">წინასწარი ნახვა</string>
+    <string name="settings_symbol_font_advanced">დამატებითი პარამეტრები</string>
+    <string name="settings_symbol_font_prefer">უპირატესობა მიანიჭეთ დამატებით სიმბოლოებს</string>
+    <string name="settings_symbol_font_fit">სიმბოლოების გასწორება ფიქსირებული სიგანის ტექსტში</string>
+    <string name="settings_symbol_font_invalid">შრიფტის ჩატვირთვა ვერ მოხერხდა. აირჩიეთ მართებული TTF ან OTF ფაილი.</string>
+    <string name="settings_symbol_font_too_large">შრიფტის ფაილი 32 MiB-ზე დიდია.</string>
+    <string name="settings_symbol_font_unreadable">შრიფტის ფაილის წაკითხვა ვერ მოხერხდა.</string>
+    <string name="settings_symbol_font_unavailable">შენახული შრიფტი მიუწვდომელია. ხელახლა აირჩიეთ ფაილი ან წაშალეთ შრიფტი.</string>
 </resources>

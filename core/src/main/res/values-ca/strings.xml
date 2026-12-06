@@ -68,4 +68,5 @@
     <string name="core_this_device_name_tablet">tauleta</string>
     <string name="core_this_device_casual_name_phone">mòbil</string>
     <string name="core_this_device_casual_name_tablet">tauleta</string>
+    <string name="core_experiment_symbol_fonts_title">Tipus de lletra addicionals per a símbols</string>
 </resources>

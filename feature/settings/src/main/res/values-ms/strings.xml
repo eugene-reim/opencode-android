@@ -232,4 +232,18 @@
     <string name="settings_pairing_computer_hint">Pada komputer anda, buka Tetapan → Memasangkan dalam OpenCode, atau jalankan %1$s dalam terminal.</string>
     <string name="settings_symbol_font_expanded">Dikembangkan</string>
     <string name="settings_symbol_font_collapsed">Diruntuhkan</string>
+    <string name="settings_symbol_fonts_title">Fon</string>
+    <string name="settings_symbol_font_title">Fon simbol tambahan</string>
+    <string name="settings_symbol_font_description">Paparkan ikon tambahan tanpa mengubah teks biasa. Pilih fail TTF atau OTF.</string>
+    <string name="settings_symbol_font_none">Belum dikonfigurasi</string>
+    <string name="settings_symbol_font_choose">Pilih fail fon</string>
+    <string name="settings_symbol_font_loading">Memuatkan fon…</string>
+    <string name="settings_symbol_font_preview">Pratonton</string>
+    <string name="settings_symbol_font_advanced">Tetapan lanjutan</string>
+    <string name="settings_symbol_font_prefer">Utamakan simbol tambahan</string>
+    <string name="settings_symbol_font_fit">Jajarkan simbol dalam teks lebar tetap</string>
+    <string name="settings_symbol_font_invalid">Fon tidak dapat dimuatkan. Pilih fail TTF atau OTF yang sah.</string>
+    <string name="settings_symbol_font_too_large">Fail fon melebihi 32 MiB.</string>
+    <string name="settings_symbol_font_unreadable">Fail fon tidak dapat dibaca.</string>
+    <string name="settings_symbol_font_unavailable">Fon yang disimpan tidak tersedia. Pilih fail sekali lagi atau alih keluar fon.</string>
 </resources>

@@ -236,4 +236,18 @@
     <string name="settings_pairing_computer_hint">Avaa tietokoneella OpenCode ja valitse Asetukset → Laiteparin muodostus tai suorita %1$s terminaalissa.</string>
     <string name="settings_symbol_font_expanded">Laajennettu</string>
     <string name="settings_symbol_font_collapsed">Kutistettu</string>
+    <string name="settings_symbol_fonts_title">Fontit</string>
+    <string name="settings_symbol_font_title">Lisäsymbolifontti</string>
+    <string name="settings_symbol_font_description">Näytä lisäkuvakkeet muuttamatta tavallista tekstiä. Valitse TTF- tai OTF-tiedosto.</string>
+    <string name="settings_symbol_font_none">Ei määritetty</string>
+    <string name="settings_symbol_font_choose">Valitse fonttitiedosto</string>
+    <string name="settings_symbol_font_loading">Ladataan fonttia…</string>
+    <string name="settings_symbol_font_preview">Esikatselu</string>
+    <string name="settings_symbol_font_advanced">Lisäasetukset</string>
+    <string name="settings_symbol_font_prefer">Suosi lisäsymboleita</string>
+    <string name="settings_symbol_font_fit">Tasaa symbolit tasalevyisessä tekstissä</string>
+    <string name="settings_symbol_font_invalid">Fonttia ei voitu ladata. Valitse kelvollinen TTF- tai OTF-tiedosto.</string>
+    <string name="settings_symbol_font_too_large">Fonttitiedosto on suurempi kuin 32 MiB.</string>
+    <string name="settings_symbol_font_unreadable">Fonttitiedostoa ei voitu lukea.</string>
+    <string name="settings_symbol_font_unavailable">Tallennettu fontti ei ole käytettävissä. Valitse tiedosto uudelleen tai poista fontti.</string>
 </resources>

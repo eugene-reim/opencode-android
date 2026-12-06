@@ -236,4 +236,18 @@
     <string name="settings_pairing_computer_hint">Öffne auf deinem Computer in OpenCode Einstellungen → Kopplung oder führe %1$s in einem Terminal aus.</string>
     <string name="settings_symbol_font_expanded">Ausgeklappt</string>
     <string name="settings_symbol_font_collapsed">Eingeklappt</string>
+    <string name="settings_symbol_fonts_title">Schriftarten</string>
+    <string name="settings_symbol_font_title">Zusätzliche Symbolschrift</string>
+    <string name="settings_symbol_font_description">Zusätzliche Symbole anzeigen, ohne normalen Text zu verändern. Wähle eine TTF- oder OTF-Datei.</string>
+    <string name="settings_symbol_font_none">Nicht konfiguriert</string>
+    <string name="settings_symbol_font_choose">Schriftdatei auswählen</string>
+    <string name="settings_symbol_font_loading">Schrift wird geladen…</string>
+    <string name="settings_symbol_font_preview">Vorschau</string>
+    <string name="settings_symbol_font_advanced">Erweiterte Einstellungen</string>
+    <string name="settings_symbol_font_prefer">Zusätzliche Symbole bevorzugen</string>
+    <string name="settings_symbol_font_fit">Symbole in Monospace-Text ausrichten</string>
+    <string name="settings_symbol_font_invalid">Diese Schrift konnte nicht geladen werden. Wähle eine gültige TTF- oder OTF-Datei.</string>
+    <string name="settings_symbol_font_too_large">Die Schriftdatei ist größer als 32 MiB.</string>
+    <string name="settings_symbol_font_unreadable">Diese Schriftdatei konnte nicht gelesen werden.</string>
+    <string name="settings_symbol_font_unavailable">Die gespeicherte Schrift ist nicht verfügbar. Wähle die Datei erneut aus oder entferne sie.</string>
 </resources>

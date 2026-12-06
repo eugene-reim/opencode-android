@@ -232,4 +232,18 @@
     <string name="settings_pairing_computer_hint">コンピューターでOpenCodeの設定 → ペアリングを開くか、ターミナルで%1$sを実行してください。</string>
     <string name="settings_symbol_font_expanded">展開済み</string>
     <string name="settings_symbol_font_collapsed">折りたたみ済み</string>
+    <string name="settings_symbol_fonts_title">フォント</string>
+    <string name="settings_symbol_font_title">追加シンボルフォント</string>
+    <string name="settings_symbol_font_description">通常のテキストを変更せずに追加のアイコンを表示します。TTF または OTF ファイルを選択してください。</string>
+    <string name="settings_symbol_font_none">未設定</string>
+    <string name="settings_symbol_font_choose">フォントファイルを選択</string>
+    <string name="settings_symbol_font_loading">フォントを読み込み中…</string>
+    <string name="settings_symbol_font_preview">プレビュー</string>
+    <string name="settings_symbol_font_advanced">詳細設定</string>
+    <string name="settings_symbol_font_prefer">追加シンボルを優先する</string>
+    <string name="settings_symbol_font_fit">等幅テキスト内のシンボルを揃える</string>
+    <string name="settings_symbol_font_invalid">フォントを読み込めませんでした。有効な TTF または OTF ファイルを選択してください。</string>
+    <string name="settings_symbol_font_too_large">フォントファイルのサイズが 32 MiB を超えています。</string>
+    <string name="settings_symbol_font_unreadable">フォントファイルを読み取れませんでした。</string>
+    <string name="settings_symbol_font_unavailable">保存したフォントを利用できません。ファイルを再選択するか、フォントを削除してください。</string>
 </resources>

@@ -232,4 +232,18 @@
     <string name="settings_pairing_computer_hint">ཁྱོད་ཀྱི་གློག་རིག་གུ་ OpenCode གི་སྒྲིག་སྟངས་ → ཆ་སྒྲིག་ ཁ་ཕྱེ། ཡང་ན་ ཊར་མི་ནཱལ་ནང་ %1$s གཡོག་བཀོལ།</string>
     <string name="settings_symbol_font_expanded">རྒྱ་བསྐྱེད་ཡོདཔ།</string>
     <string name="settings_symbol_font_collapsed">བརྡིབས་ཡོདཔ།</string>
+    <string name="settings_symbol_fonts_title">ཡིག་གཟུགས།</string>
+    <string name="settings_symbol_font_title">ཁ་སྐོང་བརྡ་མཚོན་གྱི་ཡིག་གཟུགས།</string>
+    <string name="settings_symbol_font_description">སྤྱིར་བཏང་གི་ཡིག་ཆ་མ་སོར་བར་ཁ་སྐོང་བརྡ་མཚོན་ཚུ་སྟོན། TTF ཡང་ན་ OTF ཡིག་སྣོད་གདམ་ཁ་རྐྱབས།</string>
+    <string name="settings_symbol_font_none">སྒྲིག་སྟངས་མ་བཟོ་བས།</string>
+    <string name="settings_symbol_font_choose">ཡིག་གཟུགས་ཡིག་སྣོད་གདམ་ཁ་རྐྱབས།</string>
+    <string name="settings_symbol_font_loading">ཡིག་གཟུགས་མངོན་གསལ་འབད་དོ…</string>
+    <string name="settings_symbol_font_preview">སྔོན་ལྟ།</string>
+    <string name="settings_symbol_font_advanced">མཐོ་རིམ་སྒྲིག་སྟངས།</string>
+    <string name="settings_symbol_font_prefer">ཁ་སྐོང་བརྡ་མཚོན་ཚུ་ལུ་གཙོ་རིམ་བྱིན།</string>
+    <string name="settings_symbol_font_fit">རྒྱ་ཚད་འདྲ་མཉམ་གྱི་ཡིག་ཆ་ནང་བརྡ་མཚོན་ཚུ་གྲལ་སྒྲིག་འབད།</string>
+    <string name="settings_symbol_font_invalid">ཡིག་གཟུགས་འདི་མངོན་གསལ་འབད་མ་ཚུགས། ནུས་ལྡན་གྱི་ TTF ཡང་ན་ OTF ཡིག་སྣོད་གདམ་ཁ་རྐྱབས།</string>
+    <string name="settings_symbol_font_too_large">ཡིག་གཟུགས་ཡིག་སྣོད་ཀྱི་ཚད་ 32 MiB ལས་སྦོམ་པས།</string>
+    <string name="settings_symbol_font_unreadable">ཡིག་གཟུགས་ཡིག་སྣོད་འདི་ལྷག་མ་ཚུགས།</string>
+    <string name="settings_symbol_font_unavailable">སྲུང་བཞག་འབད་མི་ཡིག་གཟུགས་ཐོབ་མི་ཚུགས། ཡིག་སྣོད་ལོག་གདམ་ཁ་རྐྱབས་ནི་ཡང་ན་ཡིག་གཟུགས་རྩ་བསྐྲད་གཏང་།</string>
 </resources>

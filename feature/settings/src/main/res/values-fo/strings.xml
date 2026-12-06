@@ -236,4 +236,18 @@
     <string name="settings_pairing_computer_hint">Opna innstillingarnar í OpenCode → Paring á telduni, ella koyr %1$s í eini farstøð.</string>
     <string name="settings_symbol_font_expanded">Víðkað</string>
     <string name="settings_symbol_font_collapsed">Samanlagt</string>
+    <string name="settings_symbol_fonts_title">Skriftir</string>
+    <string name="settings_symbol_font_title">Eyka teknskrift</string>
+    <string name="settings_symbol_font_description">Vís eyka ímyndir uttan at broyta vanligan tekst. Vel eina TTF- ella OTF-fílu.</string>
+    <string name="settings_symbol_font_none">Ikki stillað</string>
+    <string name="settings_symbol_font_choose">Vel skriftfílu</string>
+    <string name="settings_symbol_font_loading">Heintar skrift…</string>
+    <string name="settings_symbol_font_preview">Forsýning</string>
+    <string name="settings_symbol_font_advanced">Framkomnar stillingar</string>
+    <string name="settings_symbol_font_prefer">Gev eyka teknum framíhjárætt</string>
+    <string name="settings_symbol_font_fit">Javna tekn í teksti við fastari breidd</string>
+    <string name="settings_symbol_font_invalid">Skriftin kundi ikki heintast. Vel eina gilda TTF- ella OTF-fílu.</string>
+    <string name="settings_symbol_font_too_large">Skriftfílan er størri enn 32 MiB.</string>
+    <string name="settings_symbol_font_unreadable">Skriftfílan kundi ikki lesast.</string>
+    <string name="settings_symbol_font_unavailable">Goymda skriftin er ikki tøk. Vel fíluna aftur ella tak skriftina burtur.</string>
 </resources>

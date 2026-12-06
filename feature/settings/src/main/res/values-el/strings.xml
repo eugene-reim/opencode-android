@@ -236,4 +236,18 @@
     <string name="settings_pairing_computer_hint">Στον υπολογιστή σας, ανοίξτε τις Ρυθμίσεις → Ζευγοποίηση του OpenCode ή εκτελέστε %1$s σε ένα τερματικό.</string>
     <string name="settings_symbol_font_expanded">Αναπτυγμένο</string>
     <string name="settings_symbol_font_collapsed">Συμπτυγμένο</string>
+    <string name="settings_symbol_fonts_title">Γραμματοσειρές</string>
+    <string name="settings_symbol_font_title">Πρόσθετη γραμματοσειρά συμβόλων</string>
+    <string name="settings_symbol_font_description">Εμφάνισε πρόσθετα εικονίδια χωρίς να αλλάξεις το κανονικό κείμενο. Επίλεξε αρχείο TTF ή OTF.</string>
+    <string name="settings_symbol_font_none">Δεν έχει ρυθμιστεί</string>
+    <string name="settings_symbol_font_choose">Επιλογή αρχείου γραμματοσειράς</string>
+    <string name="settings_symbol_font_loading">Φόρτωση γραμματοσειράς…</string>
+    <string name="settings_symbol_font_preview">Προεπισκόπηση</string>
+    <string name="settings_symbol_font_advanced">Σύνθετες ρυθμίσεις</string>
+    <string name="settings_symbol_font_prefer">Προτίμηση πρόσθετων συμβόλων</string>
+    <string name="settings_symbol_font_fit">Στοίχιση συμβόλων σε κείμενο σταθερού πλάτους</string>
+    <string name="settings_symbol_font_invalid">Δεν ήταν δυνατή η φόρτωση της γραμματοσειράς. Επίλεξε έγκυρο αρχείο TTF ή OTF.</string>
+    <string name="settings_symbol_font_too_large">Το αρχείο γραμματοσειράς υπερβαίνει τα 32 MiB.</string>
+    <string name="settings_symbol_font_unreadable">Δεν ήταν δυνατή η ανάγνωση του αρχείου γραμματοσειράς.</string>
+    <string name="settings_symbol_font_unavailable">Η αποθηκευμένη γραμματοσειρά δεν είναι διαθέσιμη. Επίλεξε ξανά το αρχείο ή κατάργησε τη γραμματοσειρά.</string>
 </resources>

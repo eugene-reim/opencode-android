@@ -236,4 +236,18 @@
     <string name="settings_pairing_computer_hint">Åpne Innstillinger → Sammenkobling i OpenCode på datamaskinen, eller kjør %1$s i en terminal.</string>
     <string name="settings_symbol_font_expanded">Utvidet</string>
     <string name="settings_symbol_font_collapsed">Sammenfoldet</string>
+    <string name="settings_symbol_fonts_title">Skrifter</string>
+    <string name="settings_symbol_font_title">Ekstra symbolskrift</string>
+    <string name="settings_symbol_font_description">Vis ekstra ikoner uten å endre vanlig tekst. Velg en TTF- eller OTF-fil.</string>
+    <string name="settings_symbol_font_none">Ikke konfigurert</string>
+    <string name="settings_symbol_font_choose">Velg skriftfil</string>
+    <string name="settings_symbol_font_loading">Laster inn skrift…</string>
+    <string name="settings_symbol_font_preview">Forhåndsvisning</string>
+    <string name="settings_symbol_font_advanced">Avanserte innstillinger</string>
+    <string name="settings_symbol_font_prefer">Prioriter ekstra symboler</string>
+    <string name="settings_symbol_font_fit">Juster symboler i tekst med fast tegnbredde</string>
+    <string name="settings_symbol_font_invalid">Kunne ikke laste inn skriften. Velg en gyldig TTF- eller OTF-fil.</string>
+    <string name="settings_symbol_font_too_large">Skriftfilen er større enn 32 MiB.</string>
+    <string name="settings_symbol_font_unreadable">Kunne ikke lese skriftfilen.</string>
+    <string name="settings_symbol_font_unavailable">Den lagrede skriften er ikke tilgjengelig. Velg filen på nytt eller fjern skriften.</string>
 </resources>

@@ -236,4 +236,18 @@
     <string name="settings_pairing_computer_hint">Компьютер дээрээ OpenCode-ийн Тохиргоо → Хослуулах хэсгийг нээх эсвэл терминалд %1$s ажиллуулна уу.</string>
     <string name="settings_symbol_font_expanded">Дэлгэсэн</string>
     <string name="settings_symbol_font_collapsed">Хураасан</string>
+    <string name="settings_symbol_fonts_title">Фонтууд</string>
+    <string name="settings_symbol_font_title">Нэмэлт тэмдэгтийн фонт</string>
+    <string name="settings_symbol_font_description">Энгийн бичвэрийг өөрчлөхгүйгээр нэмэлт дүрсүүдийг харуулна. TTF эсвэл OTF файл сонгоно уу.</string>
+    <string name="settings_symbol_font_none">Тохируулаагүй</string>
+    <string name="settings_symbol_font_choose">Фонтын файл сонгох</string>
+    <string name="settings_symbol_font_loading">Фонт ачаалж байна…</string>
+    <string name="settings_symbol_font_preview">Урьдчилан харах</string>
+    <string name="settings_symbol_font_advanced">Нарийвчилсан тохиргоо</string>
+    <string name="settings_symbol_font_prefer">Нэмэлт тэмдэгтүүдийг давуу ашиглах</string>
+    <string name="settings_symbol_font_fit">Тогтмол өргөнтэй бичвэрт тэмдэгтүүдийг зэрэгцүүлэх</string>
+    <string name="settings_symbol_font_invalid">Фонтыг ачаалж чадсангүй. Хүчинтэй TTF эсвэл OTF файл сонгоно уу.</string>
+    <string name="settings_symbol_font_too_large">Фонтын файл 32 MiB-аас том байна.</string>
+    <string name="settings_symbol_font_unreadable">Фонтын файлыг уншиж чадсангүй.</string>
+    <string name="settings_symbol_font_unavailable">Хадгалсан фонт ашиглах боломжгүй байна. Файлыг дахин сонгох эсвэл фонтыг устгана уу.</string>
 </resources>

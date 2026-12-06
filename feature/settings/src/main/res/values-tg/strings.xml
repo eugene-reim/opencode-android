@@ -236,4 +236,18 @@
     <string name="settings_pairing_computer_hint">Дар компютер Танзимотҳо → Ҷуфткунӣ-и OpenCode-ро кушоед ё %1$s-ро дар терминал иҷро кунед.</string>
     <string name="settings_symbol_font_expanded">Васеъшуда</string>
     <string name="settings_symbol_font_collapsed">Ҷамъшуда</string>
+    <string name="settings_symbol_fonts_title">Ҳуруфҳо</string>
+    <string name="settings_symbol_font_title">Ҳуруфи иловагии рамзҳо</string>
+    <string name="settings_symbol_font_description">Нишонаҳои иловагиро бе тағйир додани матни муқаррарӣ нишон диҳед. Файли TTF ё OTF-ро интихоб кунед.</string>
+    <string name="settings_symbol_font_none">Танзим нашудааст</string>
+    <string name="settings_symbol_font_choose">Интихоби файли ҳуруф</string>
+    <string name="settings_symbol_font_loading">Ҳуруф бор мешавад…</string>
+    <string name="settings_symbol_font_preview">Пешнамоиш</string>
+    <string name="settings_symbol_font_advanced">Танзимоти пешрафта</string>
+    <string name="settings_symbol_font_prefer">Ба рамзҳои иловагӣ афзалият диҳед</string>
+    <string name="settings_symbol_font_fit">Рамзҳоро дар матни якпаҳно ҳамвор кунед</string>
+    <string name="settings_symbol_font_invalid">Ҳуруф бор нашуд. Файли дурусти TTF ё OTF-ро интихоб кунед.</string>
+    <string name="settings_symbol_font_too_large">Файли ҳуруф аз 32 MiB калонтар аст.</string>
+    <string name="settings_symbol_font_unreadable">Файли ҳуруф хонда нашуд.</string>
+    <string name="settings_symbol_font_unavailable">Ҳуруфи захирашуда дастрас нест. Файлро аз нав интихоб кунед ё ҳуруфро хориҷ кунед.</string>
 </resources>

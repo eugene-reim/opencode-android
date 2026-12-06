@@ -236,4 +236,18 @@
     <string name="settings_pairing_computer_hint">A számítógépen nyissa meg az OpenCode Beállítások → Párosítás menüjét, vagy futtassa a terminálban: %1$s.</string>
     <string name="settings_symbol_font_expanded">Kibontva</string>
     <string name="settings_symbol_font_collapsed">Összecsukva</string>
+    <string name="settings_symbol_fonts_title">Betűtípusok</string>
+    <string name="settings_symbol_font_title">Kiegészítő szimbólumbetűtípus</string>
+    <string name="settings_symbol_font_description">További ikonok megjelenítése a normál szöveg módosítása nélkül. Válassz TTF- vagy OTF-fájlt.</string>
+    <string name="settings_symbol_font_none">Nincs beállítva</string>
+    <string name="settings_symbol_font_choose">Betűtípusfájl kiválasztása</string>
+    <string name="settings_symbol_font_loading">Betűtípus betöltése…</string>
+    <string name="settings_symbol_font_preview">Előnézet</string>
+    <string name="settings_symbol_font_advanced">Speciális beállítások</string>
+    <string name="settings_symbol_font_prefer">Kiegészítő szimbólumok előnyben részesítése</string>
+    <string name="settings_symbol_font_fit">Szimbólumok igazítása rögzített szélességű szövegben</string>
+    <string name="settings_symbol_font_invalid">Nem sikerült betölteni a betűtípust. Válassz érvényes TTF- vagy OTF-fájlt.</string>
+    <string name="settings_symbol_font_too_large">A betűtípusfájl mérete meghaladja a 32 MiB-ot.</string>
+    <string name="settings_symbol_font_unreadable">Nem sikerült beolvasni a betűtípusfájlt.</string>
+    <string name="settings_symbol_font_unavailable">A mentett betűtípus nem érhető el. Válaszd ki újra a fájlt, vagy távolítsd el a betűtípust.</string>
 </resources>

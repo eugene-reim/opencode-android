@@ -236,4 +236,18 @@
     <string name="settings_pairing_computer_hint">Համակարգչում բացեք OpenCode-ի Կարգավորումներ → Զուգակցում բաժինը կամ տերմինալում գործարկեք %1$s։</string>
     <string name="settings_symbol_font_expanded">Ընդարձակված</string>
     <string name="settings_symbol_font_collapsed">Ծալված</string>
+    <string name="settings_symbol_fonts_title">Տառատեսակներ</string>
+    <string name="settings_symbol_font_title">Լրացուցիչ նշանների տառատեսակ</string>
+    <string name="settings_symbol_font_description">Ցուցադրեք լրացուցիչ պատկերակներ՝ առանց սովորական տեքստը փոխելու։ Ընտրեք TTF կամ OTF ֆայլ։</string>
+    <string name="settings_symbol_font_none">Կարգավորված չէ</string>
+    <string name="settings_symbol_font_choose">Ընտրել տառատեսակի ֆայլ</string>
+    <string name="settings_symbol_font_loading">Տառատեսակը բեռնվում է…</string>
+    <string name="settings_symbol_font_preview">Նախադիտում</string>
+    <string name="settings_symbol_font_advanced">Ընդլայնված կարգավորումներ</string>
+    <string name="settings_symbol_font_prefer">Նախապատվությունը տալ լրացուցիչ նշաններին</string>
+    <string name="settings_symbol_font_fit">Հավասարեցնել նշանները հաստատուն լայնությամբ տեքստում</string>
+    <string name="settings_symbol_font_invalid">Չհաջողվեց բեռնել տառատեսակը։ Ընտրեք վավեր TTF կամ OTF ֆայլ։</string>
+    <string name="settings_symbol_font_too_large">Տառատեսակի ֆայլը մեծ է 32 MiB-ից։</string>
+    <string name="settings_symbol_font_unreadable">Չհաջողվեց կարդալ տառատեսակի ֆայլը։</string>
+    <string name="settings_symbol_font_unavailable">Պահված տառատեսակը հասանելի չէ։ Կրկին ընտրեք ֆայլը կամ հեռացրեք տառատեսակը։</string>
 </resources>

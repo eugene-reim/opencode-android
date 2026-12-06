@@ -67,4 +67,5 @@
     <string name="core_this_device_name_tablet">ট্যাবলেট</string>
     <string name="core_this_device_casual_name_phone">ফোন</string>
     <string name="core_this_device_casual_name_tablet">ট্যাবলেট</string>
+    <string name="core_experiment_symbol_fonts_title">অতিরিক্ত প্রতীক ফন্ট</string>
 </resources>

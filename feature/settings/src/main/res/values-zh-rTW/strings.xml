@@ -232,4 +232,18 @@
     <string name="settings_pairing_computer_hint">在電腦上開啟 OpenCode 的「設定 → 配對」，或在終端機執行 %1$s。</string>
     <string name="settings_symbol_font_expanded">已展開</string>
     <string name="settings_symbol_font_collapsed">已收合</string>
+    <string name="settings_symbol_fonts_title">字型</string>
+    <string name="settings_symbol_font_title">額外符號字型</string>
+    <string name="settings_symbol_font_description">顯示額外圖示，而不變更一般文字。請選擇 TTF 或 OTF 檔案。</string>
+    <string name="settings_symbol_font_none">未設定</string>
+    <string name="settings_symbol_font_choose">選擇字型檔案</string>
+    <string name="settings_symbol_font_loading">正在載入字型…</string>
+    <string name="settings_symbol_font_preview">預覽</string>
+    <string name="settings_symbol_font_advanced">進階設定</string>
+    <string name="settings_symbol_font_prefer">優先使用額外符號</string>
+    <string name="settings_symbol_font_fit">在等寬文字中對齊符號</string>
+    <string name="settings_symbol_font_invalid">無法載入此字型。請選擇有效的 TTF 或 OTF 檔案。</string>
+    <string name="settings_symbol_font_too_large">字型檔案大於 32 MiB。</string>
+    <string name="settings_symbol_font_unreadable">無法讀取此字型檔案。</string>
+    <string name="settings_symbol_font_unavailable">已儲存的字型無法使用。請重新選擇檔案或移除字型。</string>
 </resources>

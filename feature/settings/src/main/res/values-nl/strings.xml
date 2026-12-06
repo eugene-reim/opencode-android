@@ -236,4 +236,18 @@
     <string name="settings_pairing_computer_hint">Open op je computer Instellingen → Koppelen in OpenCode, of voer %1$s uit in een terminal.</string>
     <string name="settings_symbol_font_expanded">Uitgevouwen</string>
     <string name="settings_symbol_font_collapsed">Samengevouwen</string>
+    <string name="settings_symbol_fonts_title">Lettertypen</string>
+    <string name="settings_symbol_font_title">Extra symboollettertype</string>
+    <string name="settings_symbol_font_description">Toon extra pictogrammen zonder gewone tekst te wijzigen. Kies een TTF- of OTF-bestand.</string>
+    <string name="settings_symbol_font_none">Niet ingesteld</string>
+    <string name="settings_symbol_font_choose">Lettertypebestand kiezen</string>
+    <string name="settings_symbol_font_loading">Lettertype laden…</string>
+    <string name="settings_symbol_font_preview">Voorbeeld</string>
+    <string name="settings_symbol_font_advanced">Geavanceerde instellingen</string>
+    <string name="settings_symbol_font_prefer">Extra symbolen voorrang geven</string>
+    <string name="settings_symbol_font_fit">Symbolen uitlijnen in tekst met vaste tekenbreedte</string>
+    <string name="settings_symbol_font_invalid">Dit lettertype kon niet worden geladen. Kies een geldig TTF- of OTF-bestand.</string>
+    <string name="settings_symbol_font_too_large">Het lettertypebestand is groter dan 32 MiB.</string>
+    <string name="settings_symbol_font_unreadable">Dit lettertypebestand kon niet worden gelezen.</string>
+    <string name="settings_symbol_font_unavailable">Het opgeslagen lettertype is niet beschikbaar. Kies het bestand opnieuw of verwijder het lettertype.</string>
 </resources>

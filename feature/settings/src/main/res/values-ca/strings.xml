@@ -240,4 +240,18 @@
     <string name="settings_pairing_computer_hint">A l\'ordinador, obre Configuració → Aparellament d\'OpenCode, o executa %1$s en un terminal.</string>
     <string name="settings_symbol_font_expanded">Desplegat</string>
     <string name="settings_symbol_font_collapsed">Replegat</string>
+    <string name="settings_symbol_fonts_title">Tipus de lletra</string>
+    <string name="settings_symbol_font_title">Tipus de lletra addicional per a símbols</string>
+    <string name="settings_symbol_font_description">Mostra icones addicionals sense canviar el text normal. Tria un fitxer TTF o OTF.</string>
+    <string name="settings_symbol_font_none">Sense configurar</string>
+    <string name="settings_symbol_font_choose">Tria un fitxer de tipus de lletra</string>
+    <string name="settings_symbol_font_loading">S’està carregant el tipus de lletra…</string>
+    <string name="settings_symbol_font_preview">Previsualització</string>
+    <string name="settings_symbol_font_advanced">Configuració avançada</string>
+    <string name="settings_symbol_font_prefer">Dona prioritat als símbols addicionals</string>
+    <string name="settings_symbol_font_fit">Alinea els símbols en text monoespaiat</string>
+    <string name="settings_symbol_font_invalid">No s’ha pogut carregar el tipus de lletra. Tria un fitxer TTF o OTF vàlid.</string>
+    <string name="settings_symbol_font_too_large">El fitxer de tipus de lletra supera els 32 MiB.</string>
+    <string name="settings_symbol_font_unreadable">No s’ha pogut llegir el fitxer de tipus de lletra.</string>
+    <string name="settings_symbol_font_unavailable">El tipus de lletra desat no està disponible. Torna a triar el fitxer o suprimeix el tipus de lletra.</string>
 </resources>

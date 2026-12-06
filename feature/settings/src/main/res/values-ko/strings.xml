@@ -232,4 +232,18 @@
     <string name="settings_pairing_computer_hint">컴퓨터에서 OpenCode의 설정 → 페어링을 열거나 터미널에서 %1$s 명령을 실행하세요.</string>
     <string name="settings_symbol_font_expanded">펼쳐짐</string>
     <string name="settings_symbol_font_collapsed">접힘</string>
+    <string name="settings_symbol_fonts_title">글꼴</string>
+    <string name="settings_symbol_font_title">추가 기호 글꼴</string>
+    <string name="settings_symbol_font_description">일반 텍스트를 변경하지 않고 추가 아이콘을 표시합니다. TTF 또는 OTF 파일을 선택하세요.</string>
+    <string name="settings_symbol_font_none">설정되지 않음</string>
+    <string name="settings_symbol_font_choose">글꼴 파일 선택</string>
+    <string name="settings_symbol_font_loading">글꼴 불러오는 중…</string>
+    <string name="settings_symbol_font_preview">미리 보기</string>
+    <string name="settings_symbol_font_advanced">고급 설정</string>
+    <string name="settings_symbol_font_prefer">추가 기호 우선 사용</string>
+    <string name="settings_symbol_font_fit">고정 폭 텍스트에서 기호 정렬</string>
+    <string name="settings_symbol_font_invalid">이 글꼴을 불러올 수 없습니다. 올바른 TTF 또는 OTF 파일을 선택하세요.</string>
+    <string name="settings_symbol_font_too_large">글꼴 파일이 32 MiB보다 큽니다.</string>
+    <string name="settings_symbol_font_unreadable">글꼴 파일을 읽을 수 없습니다.</string>
+    <string name="settings_symbol_font_unavailable">저장된 글꼴을 사용할 수 없습니다. 파일을 다시 선택하거나 글꼴을 제거하세요.</string>
 </resources>

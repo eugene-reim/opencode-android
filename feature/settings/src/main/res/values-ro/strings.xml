@@ -240,4 +240,18 @@
     <string name="settings_pairing_computer_hint">Pe computer, deschide Setări → Asociere în OpenCode sau rulează %1$s într-un terminal.</string>
     <string name="settings_symbol_font_expanded">Extins</string>
     <string name="settings_symbol_font_collapsed">Restrâns</string>
+    <string name="settings_symbol_fonts_title">Fonturi</string>
+    <string name="settings_symbol_font_title">Font suplimentar pentru simboluri</string>
+    <string name="settings_symbol_font_description">Afișează pictograme suplimentare fără a modifica textul obișnuit. Alege un fișier TTF sau OTF.</string>
+    <string name="settings_symbol_font_none">Neconfigurat</string>
+    <string name="settings_symbol_font_choose">Alege fișierul fontului</string>
+    <string name="settings_symbol_font_loading">Se încarcă fontul…</string>
+    <string name="settings_symbol_font_preview">Previzualizare</string>
+    <string name="settings_symbol_font_advanced">Setări avansate</string>
+    <string name="settings_symbol_font_prefer">Preferă simbolurile suplimentare</string>
+    <string name="settings_symbol_font_fit">Aliniază simbolurile în textul monospațiat</string>
+    <string name="settings_symbol_font_invalid">Fontul nu a putut fi încărcat. Alege un fișier TTF sau OTF valid.</string>
+    <string name="settings_symbol_font_too_large">Fișierul fontului depășește 32 MiB.</string>
+    <string name="settings_symbol_font_unreadable">Fișierul fontului nu a putut fi citit.</string>
+    <string name="settings_symbol_font_unavailable">Fontul salvat nu este disponibil. Alege din nou fișierul sau elimină fontul.</string>
 </resources>

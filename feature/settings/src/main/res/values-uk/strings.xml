@@ -244,4 +244,18 @@
     <string name="settings_pairing_computer_hint">На комп’ютері відкрийте в OpenCode Налаштування → Сполучення або виконайте %1$s у терміналі.</string>
     <string name="settings_symbol_font_expanded">Розгорнуто</string>
     <string name="settings_symbol_font_collapsed">Згорнуто</string>
+    <string name="settings_symbol_fonts_title">Шрифти</string>
+    <string name="settings_symbol_font_title">Додатковий шрифт символів</string>
+    <string name="settings_symbol_font_description">Відображайте додаткові іконки без зміни звичайного тексту. Виберіть файл TTF або OTF.</string>
+    <string name="settings_symbol_font_none">Не налаштовано</string>
+    <string name="settings_symbol_font_choose">Вибрати файл шрифту</string>
+    <string name="settings_symbol_font_loading">Завантаження шрифту…</string>
+    <string name="settings_symbol_font_preview">Попередній перегляд</string>
+    <string name="settings_symbol_font_advanced">Додаткові налаштування</string>
+    <string name="settings_symbol_font_prefer">Надавати перевагу додатковим символам</string>
+    <string name="settings_symbol_font_fit">Вирівнювати символи в моноширинному тексті</string>
+    <string name="settings_symbol_font_invalid">Не вдалося завантажити шрифт. Виберіть коректний файл TTF або OTF.</string>
+    <string name="settings_symbol_font_too_large">Розмір файлу шрифту перевищує 32 МіБ.</string>
+    <string name="settings_symbol_font_unreadable">Не вдалося прочитати файл шрифту.</string>
+    <string name="settings_symbol_font_unavailable">Збережений шрифт недоступний. Виберіть файл повторно або видаліть шрифт.</string>
 </resources>

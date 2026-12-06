@@ -236,4 +236,18 @@
     <string name="settings_pairing_computer_hint">На компјутерот, отвори Поставки → Спарување во OpenCode или изврши %1$s во терминал.</string>
     <string name="settings_symbol_font_expanded">Проширено</string>
     <string name="settings_symbol_font_collapsed">Склопено</string>
+    <string name="settings_symbol_fonts_title">Фонтови</string>
+    <string name="settings_symbol_font_title">Дополнителен фонт за симболи</string>
+    <string name="settings_symbol_font_description">Прикажувајте дополнителни икони без да го менувате обичниот текст. Изберете TTF или OTF датотека.</string>
+    <string name="settings_symbol_font_none">Не е поставен</string>
+    <string name="settings_symbol_font_choose">Изберете датотека со фонт</string>
+    <string name="settings_symbol_font_loading">Се вчитува фонт…</string>
+    <string name="settings_symbol_font_preview">Преглед</string>
+    <string name="settings_symbol_font_advanced">Напредни поставки</string>
+    <string name="settings_symbol_font_prefer">Дајте им предност на дополнителните симболи</string>
+    <string name="settings_symbol_font_fit">Порамнете ги симболите во текст со фиксна ширина</string>
+    <string name="settings_symbol_font_invalid">Фонтот не можеше да се вчита. Изберете важечка TTF или OTF датотека.</string>
+    <string name="settings_symbol_font_too_large">Датотеката со фонт е поголема од 32 MiB.</string>
+    <string name="settings_symbol_font_unreadable">Датотеката со фонт не можеше да се прочита.</string>
+    <string name="settings_symbol_font_unavailable">Зачуваниот фонт не е достапен. Повторно изберете ја датотеката или отстранете го фонтот.</string>
 </resources>

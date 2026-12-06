@@ -244,4 +244,18 @@
     <string name="settings_pairing_computer_hint">Na računalniku v OpenCode odpri Nastavitve → Seznanjanje ali v terminalu zaženi %1$s.</string>
     <string name="settings_symbol_font_expanded">Razširjeno</string>
     <string name="settings_symbol_font_collapsed">Strnjeno</string>
+    <string name="settings_symbol_fonts_title">Pisave</string>
+    <string name="settings_symbol_font_title">Dodatna pisava za simbole</string>
+    <string name="settings_symbol_font_description">Prikažite dodatne ikone brez spreminjanja običajnega besedila. Izberite datoteko TTF ali OTF.</string>
+    <string name="settings_symbol_font_none">Ni nastavljeno</string>
+    <string name="settings_symbol_font_choose">Izberite datoteko pisave</string>
+    <string name="settings_symbol_font_loading">Nalaganje pisave…</string>
+    <string name="settings_symbol_font_preview">Predogled</string>
+    <string name="settings_symbol_font_advanced">Napredne nastavitve</string>
+    <string name="settings_symbol_font_prefer">Daj prednost dodatnim simbolom</string>
+    <string name="settings_symbol_font_fit">Poravnaj simbole v besedilu s stalno širino znakov</string>
+    <string name="settings_symbol_font_invalid">Pisave ni bilo mogoče naložiti. Izberite veljavno datoteko TTF ali OTF.</string>
+    <string name="settings_symbol_font_too_large">Datoteka pisave je večja od 32 MiB.</string>
+    <string name="settings_symbol_font_unreadable">Datoteke pisave ni bilo mogoče prebrati.</string>
+    <string name="settings_symbol_font_unavailable">Shranjena pisava ni na voljo. Znova izberite datoteko ali odstranite pisavo.</string>
 </resources>

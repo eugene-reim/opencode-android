@@ -240,4 +240,18 @@
     <string name="settings_pairing_computer_hint">Sul computer, apri Impostazioni → Associazione di OpenCode, oppure esegui %1$s in un terminale.</string>
     <string name="settings_symbol_font_expanded">Espanso</string>
     <string name="settings_symbol_font_collapsed">Compresso</string>
+    <string name="settings_symbol_fonts_title">Caratteri</string>
+    <string name="settings_symbol_font_title">Carattere aggiuntivo per i simboli</string>
+    <string name="settings_symbol_font_description">Mostra icone aggiuntive senza modificare il testo normale. Scegli un file TTF o OTF.</string>
+    <string name="settings_symbol_font_none">Non configurato</string>
+    <string name="settings_symbol_font_choose">Scegli file del carattere</string>
+    <string name="settings_symbol_font_loading">Caricamento del carattere…</string>
+    <string name="settings_symbol_font_preview">Anteprima</string>
+    <string name="settings_symbol_font_advanced">Impostazioni avanzate</string>
+    <string name="settings_symbol_font_prefer">Dai priorità ai simboli aggiuntivi</string>
+    <string name="settings_symbol_font_fit">Allinea i simboli nel testo a larghezza fissa</string>
+    <string name="settings_symbol_font_invalid">Impossibile caricare questo carattere. Scegli un file TTF o OTF valido.</string>
+    <string name="settings_symbol_font_too_large">Il file del carattere supera 32 MiB.</string>
+    <string name="settings_symbol_font_unreadable">Impossibile leggere questo file del carattere.</string>
+    <string name="settings_symbol_font_unavailable">Il carattere salvato non è disponibile. Scegli di nuovo il file o rimuovi il carattere.</string>
 </resources>

@@ -232,4 +232,18 @@
     <string name="settings_pairing_computer_hint">บนคอมพิวเตอร์ เปิดการตั้งค่า → การจับคู่ใน OpenCode หรือเรียกใช้ %1$s ในเทอร์มินัล</string>
     <string name="settings_symbol_font_expanded">ขยายแล้ว</string>
     <string name="settings_symbol_font_collapsed">ย่อแล้ว</string>
+    <string name="settings_symbol_fonts_title">แบบอักษร</string>
+    <string name="settings_symbol_font_title">แบบอักษรสัญลักษณ์เพิ่มเติม</string>
+    <string name="settings_symbol_font_description">แสดงไอคอนเพิ่มเติมโดยไม่เปลี่ยนข้อความปกติ เลือกไฟล์ TTF หรือ OTF</string>
+    <string name="settings_symbol_font_none">ยังไม่ได้ตั้งค่า</string>
+    <string name="settings_symbol_font_choose">เลือกไฟล์แบบอักษร</string>
+    <string name="settings_symbol_font_loading">กำลังโหลดแบบอักษร…</string>
+    <string name="settings_symbol_font_preview">ตัวอย่าง</string>
+    <string name="settings_symbol_font_advanced">การตั้งค่าขั้นสูง</string>
+    <string name="settings_symbol_font_prefer">ให้ความสำคัญกับสัญลักษณ์เพิ่มเติม</string>
+    <string name="settings_symbol_font_fit">จัดแนวสัญลักษณ์ในข้อความที่มีความกว้างอักขระคงที่</string>
+    <string name="settings_symbol_font_invalid">ไม่สามารถโหลดแบบอักษรนี้ได้ เลือกไฟล์ TTF หรือ OTF ที่ถูกต้อง</string>
+    <string name="settings_symbol_font_too_large">ไฟล์แบบอักษรมีขนาดใหญ่กว่า 32 MiB</string>
+    <string name="settings_symbol_font_unreadable">ไม่สามารถอ่านไฟล์แบบอักษรนี้ได้</string>
+    <string name="settings_symbol_font_unavailable">ไม่สามารถใช้แบบอักษรที่บันทึกไว้ได้ เลือกไฟล์อีกครั้งหรือนำแบบอักษรออก</string>
 </resources>

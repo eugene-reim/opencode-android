@@ -240,4 +240,18 @@
     <string name="settings_pairing_computer_hint">No computador, abra Configurações → Emparelhamento no OpenCode ou execute %1$s em um terminal.</string>
     <string name="settings_symbol_font_expanded">Expandido</string>
     <string name="settings_symbol_font_collapsed">Recolhido</string>
+    <string name="settings_symbol_fonts_title">Fontes</string>
+    <string name="settings_symbol_font_title">Fonte adicional de símbolos</string>
+    <string name="settings_symbol_font_description">Exiba ícones adicionais sem alterar o texto normal. Escolha um arquivo TTF ou OTF.</string>
+    <string name="settings_symbol_font_none">Não configurada</string>
+    <string name="settings_symbol_font_choose">Escolher arquivo de fonte</string>
+    <string name="settings_symbol_font_loading">Carregando fonte…</string>
+    <string name="settings_symbol_font_preview">Prévia</string>
+    <string name="settings_symbol_font_advanced">Configurações avançadas</string>
+    <string name="settings_symbol_font_prefer">Dar prioridade aos símbolos adicionais</string>
+    <string name="settings_symbol_font_fit">Alinhar símbolos no texto monoespaçado</string>
+    <string name="settings_symbol_font_invalid">Não foi possível carregar esta fonte. Escolha um arquivo TTF ou OTF válido.</string>
+    <string name="settings_symbol_font_too_large">O arquivo da fonte é maior que 32 MiB.</string>
+    <string name="settings_symbol_font_unreadable">Não foi possível ler este arquivo de fonte.</string>
+    <string name="settings_symbol_font_unavailable">A fonte salva não está disponível. Escolha o arquivo novamente ou remova a fonte.</string>
 </resources>

@@ -236,4 +236,18 @@
     <string name="settings_pairing_computer_hint">Öppna Inställningar → Parkoppling i OpenCode på datorn, eller kör %1$s i en terminal.</string>
     <string name="settings_symbol_font_expanded">Utfälld</string>
     <string name="settings_symbol_font_collapsed">Hopfälld</string>
+    <string name="settings_symbol_fonts_title">Teckensnitt</string>
+    <string name="settings_symbol_font_title">Extra symbolteckensnitt</string>
+    <string name="settings_symbol_font_description">Visa extra ikoner utan att ändra vanlig text. Välj en TTF- eller OTF-fil.</string>
+    <string name="settings_symbol_font_none">Inte konfigurerat</string>
+    <string name="settings_symbol_font_choose">Välj teckensnittsfil</string>
+    <string name="settings_symbol_font_loading">Läser in teckensnitt…</string>
+    <string name="settings_symbol_font_preview">Förhandsvisning</string>
+    <string name="settings_symbol_font_advanced">Avancerade inställningar</string>
+    <string name="settings_symbol_font_prefer">Prioritera extra symboler</string>
+    <string name="settings_symbol_font_fit">Justera symboler i text med fast teckenbredd</string>
+    <string name="settings_symbol_font_invalid">Det gick inte att läsa in teckensnittet. Välj en giltig TTF- eller OTF-fil.</string>
+    <string name="settings_symbol_font_too_large">Teckensnittsfilen är större än 32 MiB.</string>
+    <string name="settings_symbol_font_unreadable">Det gick inte att läsa teckensnittsfilen.</string>
+    <string name="settings_symbol_font_unavailable">Det sparade teckensnittet är inte tillgängligt. Välj filen igen eller ta bort teckensnittet.</string>
 </resources>

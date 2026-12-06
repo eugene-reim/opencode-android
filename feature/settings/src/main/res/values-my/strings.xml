@@ -232,4 +232,18 @@
     <string name="settings_pairing_computer_hint">ကွန်ပျူတာတွင် OpenCode ၏ ဆက်တင်များ → တွဲချိတ်ခြင်းကို ဖွင့်ပါ၊ သို့မဟုတ် terminal တွင် %1$s ကို လုပ်ဆောင်ပါ။</string>
     <string name="settings_symbol_font_expanded">ချဲ့ထားသည်</string>
     <string name="settings_symbol_font_collapsed">ခေါက်သိမ်းထားသည်</string>
+    <string name="settings_symbol_fonts_title">ဖောင့်များ</string>
+    <string name="settings_symbol_font_title">အပိုသင်္ကေတဖောင့်</string>
+    <string name="settings_symbol_font_description">ပုံမှန်စာသားကို မပြောင်းလဲဘဲ အပိုအိုင်ကွန်များ ပြသပါ။ TTF သို့မဟုတ် OTF ဖိုင်ကို ရွေးပါ။</string>
+    <string name="settings_symbol_font_none">သတ်မှတ်မထားပါ</string>
+    <string name="settings_symbol_font_choose">ဖောင့်ဖိုင် ရွေးချယ်ရန်</string>
+    <string name="settings_symbol_font_loading">ဖောင့်ကို ဖွင့်နေသည်…</string>
+    <string name="settings_symbol_font_preview">အစမ်းကြည့်ရန်</string>
+    <string name="settings_symbol_font_advanced">အဆင့်မြင့် ဆက်တင်များ</string>
+    <string name="settings_symbol_font_prefer">အပိုသင်္ကေတများကို ဦးစားပေးရန်</string>
+    <string name="settings_symbol_font_fit">အကျယ်တူ စာသားတွင် သင်္ကေတများကို ညှိရန်</string>
+    <string name="settings_symbol_font_invalid">ဤဖောင့်ကို ဖွင့်၍မရပါ။ မှန်ကန်သော TTF သို့မဟုတ် OTF ဖိုင်ကို ရွေးပါ။</string>
+    <string name="settings_symbol_font_too_large">ဖောင့်ဖိုင်သည် 32 MiB ထက် ကြီးနေသည်။</string>
+    <string name="settings_symbol_font_unreadable">ဤဖောင့်ဖိုင်ကို ဖတ်၍မရပါ။</string>
+    <string name="settings_symbol_font_unavailable">သိမ်းထားသောဖောင့်ကို အသုံးမပြုနိုင်ပါ။ ဖိုင်ကို ပြန်ရွေးပါ သို့မဟုတ် ဖောင့်ကို ဖယ်ရှားပါ။</string>
 </resources>
