@@ -95,6 +95,23 @@ build jobs, pull requests, or the publication job. Keep a local encrypted backup
 of the original key and password. Do not approve unreviewed workflow changes.
 A signing certificate change requires an explicit migration plan.
 
+### Release recovery
+
+Do not change workflow files or the default branch while a release is running
+or awaiting approval. GitHub may reject release creation for a built commit
+with different workflow files, even with contents: write. Do not broaden the
+workflow token, introduce a personal token, or retarget the release to a
+different commit to avoid this restriction.
+
+If signing succeeded but draft creation failed, download the exact signed
+artifact from the reviewed run before its retention expires. Verify the APK
+SHA-256 against the signing job output, its package, version, certificate,
+and source-commit.txt against the run. The maintainer can create a draft
+prerelease manually through GitHub with the exact source commit and unused
+version tag, upload the APK and checksum, and review it before publishing.
+Alternatively dispatch a new release from the current revision and review
+its signing deployment. Never overwrite an existing version or tag.
+
 ## Local signing and distribution
 
 Use a permanent fork-owned signing key. Keep it outside the repository, restrict

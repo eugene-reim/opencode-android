@@ -218,6 +218,20 @@ jobs:
             echo "Release already exists; refusing to overwrite."
             exit 1
           fi
+          # GitHub's built-in token cannot create a release for a commit whose
+          # workflow files differ from the default branch. Keep the signed
+          # artifact recoverable rather than broadening token permissions.
+          default_branch=$(gh api "repos/$GH_REPO" --jq .default_branch)
+          workflow_manifest() {
+            gh api --method GET "repos/$GH_REPO/contents/.github/workflows" -f ref="$1" \
+              --jq 'map({path,type,sha}) | sort_by(.path)'
+          }
+          built_workflows=$(workflow_manifest "$GITHUB_SHA")
+          current_workflows=$(workflow_manifest "$default_branch")
+          if [[ "$built_workflows" != "$current_workflows" ]]; then
+            echo "::error::Workflow files changed since the signed build. Download the signed artifact and follow docs/fork-maintenance.md for manual recovery."
+            exit 1
+          fi
           # Never move an existing tag. A new draft is bound to the exact built commit.
           if gh api "repos/$GH_REPO/git/ref/tags/$tag" >/dev/null 2>&1; then
             echo "Tag already exists; refusing to reuse."
