@@ -230,4 +230,6 @@
     <string name="settings_pairing_point_camera">將相機對準 QR 碼</string>
     <string name="settings_pairing_paste_link">貼上配對連結</string>
     <string name="settings_pairing_computer_hint">在電腦上開啟 OpenCode 的「設定 → 配對」，或在終端機執行 %1$s。</string>
+    <string name="settings_symbol_font_expanded">已展開</string>
+    <string name="settings_symbol_font_collapsed">已收合</string>
 </resources>

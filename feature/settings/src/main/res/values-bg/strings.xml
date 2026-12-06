@@ -234,4 +234,6 @@
     <string name="settings_pairing_point_camera">Насочете камерата към QR кода</string>
     <string name="settings_pairing_paste_link">Поставяне на връзка за сдвояване</string>
     <string name="settings_pairing_computer_hint">На компютъра отворете Настройки → Сдвояване в OpenCode или изпълнете %1$s в терминал.</string>
+    <string name="settings_symbol_font_expanded">Разгънато</string>
+    <string name="settings_symbol_font_collapsed">Свито</string>
 </resources>

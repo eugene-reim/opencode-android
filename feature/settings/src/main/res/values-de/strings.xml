@@ -234,4 +234,6 @@
     <string name="settings_pairing_point_camera">Richte die Kamera auf den QR-Code</string>
     <string name="settings_pairing_paste_link">Kopplungslink einfügen</string>
     <string name="settings_pairing_computer_hint">Öffne auf deinem Computer in OpenCode Einstellungen → Kopplung oder führe %1$s in einem Terminal aus.</string>
+    <string name="settings_symbol_font_expanded">Ausgeklappt</string>
+    <string name="settings_symbol_font_collapsed">Eingeklappt</string>
 </resources>

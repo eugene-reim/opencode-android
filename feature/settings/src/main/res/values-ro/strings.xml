@@ -238,4 +238,6 @@
     <string name="settings_pairing_point_camera">Îndreaptă camera spre codul QR</string>
     <string name="settings_pairing_paste_link">Lipește linkul de asociere</string>
     <string name="settings_pairing_computer_hint">Pe computer, deschide Setări → Asociere în OpenCode sau rulează %1$s într-un terminal.</string>
+    <string name="settings_symbol_font_expanded">Extins</string>
+    <string name="settings_symbol_font_collapsed">Restrâns</string>
 </resources>

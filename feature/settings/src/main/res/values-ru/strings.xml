@@ -256,4 +256,6 @@
     <string name="settings_symbol_font_too_large">Размер файла шрифта превышает 32 МиБ.</string>
     <string name="settings_symbol_font_unreadable">Не удалось прочитать файл шрифта.</string>
     <string name="settings_symbol_font_unavailable">Сохранённый шрифт недоступен. Выберите файл повторно или удалите его.</string>
+    <string name="settings_symbol_font_expanded">Развёрнуто</string>
+    <string name="settings_symbol_font_collapsed">Свёрнуто</string>
 </resources>

@@ -258,4 +258,6 @@
     <string name="settings_symbol_font_too_large">The font file is larger than 32 MiB.</string>
     <string name="settings_symbol_font_unreadable">Couldn’t read this font file.</string>
     <string name="settings_symbol_font_unavailable">The saved font is unavailable. Choose the file again or remove it.</string>
+    <string name="settings_symbol_font_expanded">Expanded</string>
+    <string name="settings_symbol_font_collapsed">Collapsed</string>
 </resources>

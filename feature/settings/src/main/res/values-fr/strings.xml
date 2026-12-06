@@ -238,4 +238,6 @@
     <string name="settings_pairing_point_camera">Pointez la caméra vers le code QR</string>
     <string name="settings_pairing_paste_link">Coller le lien de couplage</string>
     <string name="settings_pairing_computer_hint">Sur votre ordinateur, ouvrez les paramètres d’OpenCode → Couplage, ou exécutez %1$s dans un terminal.</string>
+    <string name="settings_symbol_font_expanded">Développé</string>
+    <string name="settings_symbol_font_collapsed">Réduit</string>
 </resources>

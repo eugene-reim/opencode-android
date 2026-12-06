@@ -9,6 +9,7 @@ import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.experiments.ExperimentalFeature
 import ai.opencode.core.experiments.key
+import ai.opencode.core.ui.fonts.SymbolFontSharedKeys
 import ai.opencode.core.ui.AppTheme
 import ai.opencode.core.ui.AppearanceColorScheme
 import ai.opencode.core.ui.OpenCodeIcon
@@ -101,16 +102,6 @@ fun AppearanceSettingsView(store: SettingsStore) {
     val symbolFontsEnabled by remember { shared(ExperimentalFeature.symbolFonts.key).flow }.collectAsState()
 
     SettingsPageScaffold(title = stringResource(R.string.settings_appearance_title), store = store) {
-        if (symbolFontsEnabled) {
-            settingsSection(key = "symbol-fonts") {
-                SettingsRow(stringResource(R.string.settings_symbol_fonts_title), "textformat", SettingsTint.Gray,
-                    modifier = returnFocus.on(SettingsPage.SymbolFonts)) {
-                    returnFocus.opened(SettingsPage.SymbolFonts)
-                    store.send(SettingsFeature.Action.PagePushed(SettingsPage.SymbolFonts))
-                }
-            }
-        }
-
         settingsSection(key = "mode", header = modeHeader) {
             SettingsSegmentedControl(
                 options = AppearanceColorScheme.entries,
@@ -154,6 +145,20 @@ fun AppearanceSettingsView(store: SettingsStore) {
                         Text(appTheme.title, style = SettingsText.summary, color = OpenCodeTheme.colors.secondaryText, maxLines = 1)
                         SettingsDropdownChevron()
                     }
+                }
+            }
+        }
+        if (symbolFontsEnabled) {
+            settingsSection(key = "symbol-fonts") {
+                val selection by remember { shared(SymbolFontSharedKeys.selection).flow }.collectAsState()
+                SettingsRow(
+                    title = stringResource(R.string.settings_symbol_fonts_title),
+                    symbol = null,
+                    value = selection?.displayName ?: stringResource(R.string.settings_symbol_font_none),
+                    modifier = returnFocus.on(SettingsPage.SymbolFonts),
+                ) {
+                    returnFocus.opened(SettingsPage.SymbolFonts)
+                    store.send(SettingsFeature.Action.PagePushed(SettingsPage.SymbolFonts))
                 }
             }
         }

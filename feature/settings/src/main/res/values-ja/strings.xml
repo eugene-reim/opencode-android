@@ -230,4 +230,6 @@
     <string name="settings_pairing_point_camera">カメラをQRコードに向けてください</string>
     <string name="settings_pairing_paste_link">ペアリングリンクを貼り付け</string>
     <string name="settings_pairing_computer_hint">コンピューターでOpenCodeの設定 → ペアリングを開くか、ターミナルで%1$sを実行してください。</string>
+    <string name="settings_symbol_font_expanded">展開済み</string>
+    <string name="settings_symbol_font_collapsed">折りたたみ済み</string>
 </resources>

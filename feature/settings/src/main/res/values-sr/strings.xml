@@ -238,4 +238,6 @@
     <string name="settings_pairing_point_camera">Усмерите камеру ка QR коду</string>
     <string name="settings_pairing_paste_link">Налепи везу за упаривање</string>
     <string name="settings_pairing_computer_hint">На рачунару отворите Подешавања → Упаривање у OpenCode или покрените %1$s у терминалу.</string>
+    <string name="settings_symbol_font_expanded">Проширено</string>
+    <string name="settings_symbol_font_collapsed">Скупљено</string>
 </resources>

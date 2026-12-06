@@ -230,4 +230,6 @@
     <string name="settings_pairing_point_camera">Hướng camera vào mã QR</string>
     <string name="settings_pairing_paste_link">Dán liên kết ghép cặp</string>
     <string name="settings_pairing_computer_hint">Trên máy tính, mở Cài đặt → Ghép cặp trong OpenCode, hoặc chạy %1$s trong terminal.</string>
+    <string name="settings_symbol_font_expanded">Đã mở rộng</string>
+    <string name="settings_symbol_font_collapsed">Đã thu gọn</string>
 </resources>

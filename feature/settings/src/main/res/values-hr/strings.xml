@@ -238,4 +238,6 @@
     <string name="settings_pairing_point_camera">Usmjerite kameru prema QR kodu</string>
     <string name="settings_pairing_paste_link">Zalijepi vezu za uparivanje</string>
     <string name="settings_pairing_computer_hint">Na računalu otvorite OpenCode → Postavke → Uparivanje ili pokrenite %1$s u terminalu.</string>
+    <string name="settings_symbol_font_expanded">Prošireno</string>
+    <string name="settings_symbol_font_collapsed">Sažeto</string>
 </resources>

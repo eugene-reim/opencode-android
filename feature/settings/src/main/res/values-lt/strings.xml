@@ -242,4 +242,6 @@
     <string name="settings_pairing_point_camera">Nukreipkite kamerą į QR kodą</string>
     <string name="settings_pairing_paste_link">Įklijuoti susiejimo nuorodą</string>
     <string name="settings_pairing_computer_hint">Kompiuteryje atidarykite OpenCode nustatymus → Susiejimas arba terminale paleiskite %1$s.</string>
+    <string name="settings_symbol_font_expanded">Išskleista</string>
+    <string name="settings_symbol_font_collapsed">Sutraukta</string>
 </resources>

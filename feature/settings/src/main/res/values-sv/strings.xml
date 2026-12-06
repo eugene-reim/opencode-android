@@ -234,4 +234,6 @@
     <string name="settings_pairing_point_camera">Rikta kameran mot QR-koden</string>
     <string name="settings_pairing_paste_link">Klistra in parkopplingslänk</string>
     <string name="settings_pairing_computer_hint">Öppna Inställningar → Parkoppling i OpenCode på datorn, eller kör %1$s i en terminal.</string>
+    <string name="settings_symbol_font_expanded">Utfälld</string>
+    <string name="settings_symbol_font_collapsed">Hopfälld</string>
 </resources>

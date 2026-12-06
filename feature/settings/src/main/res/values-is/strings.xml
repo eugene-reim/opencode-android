@@ -234,4 +234,6 @@
     <string name="settings_pairing_point_camera">Beindu myndavélinni að QR kóðanum</string>
     <string name="settings_pairing_paste_link">Líma pörunartengil</string>
     <string name="settings_pairing_computer_hint">Opnaðu Stillingar → Pörun í OpenCode á tölvunni þinni eða keyrðu %1$s í skel.</string>
+    <string name="settings_symbol_font_expanded">Útvíkkað</string>
+    <string name="settings_symbol_font_collapsed">Samandregið</string>
 </resources>

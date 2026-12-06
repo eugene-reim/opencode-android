@@ -234,4 +234,6 @@
     <string name="settings_pairing_point_camera">Vend myndatólinum móti QR-kotuni</string>
     <string name="settings_pairing_paste_link">Set paringarleinkju inn</string>
     <string name="settings_pairing_computer_hint">Opna innstillingarnar í OpenCode → Paring á telduni, ella koyr %1$s í eini farstøð.</string>
+    <string name="settings_symbol_font_expanded">Víðkað</string>
+    <string name="settings_symbol_font_collapsed">Samanlagt</string>
 </resources>
