@@ -1,55 +1,67 @@
-# OpenCode for Android
+# OpenCode Nerd Fonts (unofficial Android fork)
 
-The OpenCode app for Android, in Kotlin with Jetpack Compose and Material 3
-Expressive. The iOS app is the spec: same features, flows, copy and server contract, with
-Android-native visuals. Contributor and agent rules are in [AGENTS.md](AGENTS.md); parity with
-iOS is tracked file by file in [docs/parity](docs/parity/README.md).
+An experimental build of [OpenCode for Android](https://github.com/anomalyco/opencode-android)
+with support for importing additional symbol fonts. This is a downstream fork, not an
+official Anomaly release or a replacement for the OpenCode project.
 
-## Contributing
+The fork stays close to upstream and uses the same OpenCode server and pairing protocol.
+It preserves Inter for ordinary text and OpenMono for code; an imported TTF or OTF
+supplies supported Unicode Private Use Area (PUA) symbols, including Nerd Fonts icons.
 
-We don't accept pull requests from outside contributors. Open an
-[issue](https://github.com/anomalyco/opencode-android/issues) instead: our agent triages every
-issue automatically and the team picks up the work.
+## Install and configure
 
-## Try it on Android
+- Android 13 or later. Native device validation so far was on Android 16.
+- Install a signed experimental APK from this fork's GitHub Releases when one is available.
+  The package is `ai.opencode.mobilecode.nerdfonts`, separate from the official client.
+- Pair with your OpenCode server using `opencode pair --remote`.
+- Open Settings > Experimental and enable Additional Symbol Fonts.
+- Open Settings > Appearance > Fonts, select a TTF or OTF (up to 32 MiB),
+  and inspect the preview. For Nerd Fonts, use the Symbols Only Mono font from the
+  [official Nerd Fonts releases](https://github.com/ryanoasis/nerd-fonts/releases).
+- The advanced options control symbol priority and monospace cell fitting.
 
-**From Google Play (Anomaly team):** open
-https://play.google.com/apps/internaltest/4698009188042349382 with your @anoma.ly Google
-account, tap **Become a tester**, then install OpenCode from Play. Every release (a `v*` GitHub
-Release) arrives as a Play update. Details in [docs/releasing.md](docs/releasing.md).
+The experimental setting is off by default. Import is local to the app's private
+storage; no font is uploaded to your server, and no font download is bundled with
+the production application beyond upstream's existing fonts.
 
-**Sideload instead:** every release has an APK on its
-[GitHub release](https://github.com/anomalyco/opencode-android/releases/latest). It runs on
-Android 13 or newer.
+Updates must have the same package and signing certificate and a nondecreasing
+version code; the fork uses increasing version codes for published updates.
+The original client and this fork have separate settings and credentials.
+Both can register OpenCode pairing/session links, so Android may ask which app to open.
 
-1. On your phone, open
-   [opencode-android.apk](https://github.com/anomalyco/opencode-android/releases/latest/download/opencode-android.apk).
-2. Open the downloaded file. Android asks to allow installing apps from your browser: tap
-   **Settings**, turn on **Allow from this source**, then go back and tap **Install**.
-3. Open **OpenCode** and pair with your computer: run `opencode pair --remote` there (works from
-   any network) or type `/pair` in OpenCode, then scan the code. **Enter a Server Manually**
-   works too.
+## Scope and limitations
 
-To update, install a newer release's APK over it. The APK and the Google Play build are signed
-with different keys, so to switch from one to the other, uninstall first.
+This is additional symbol coverage, not arbitrary replacement of UI or code fonts.
+The normal composer and non-PUA characters retain the upstream rendering behavior.
+The fork targets the upstream server contract and does not maintain a separate backend.
+Translations for the new settings are generated and have not all been reviewed by
+native speakers.
 
-To install from a computer instead: `adb install -r opencode-android.apk`.
+The native checks and the local Android 16 tests covered import, preview,
+transcript/Markdown/code/tool rendering, clipboard round trips, cancellation,
+durable selection and monospace alignment. Short scrolling measurements on one
+device are not a guarantee of performance on all devices or long model streams.
+See [native tests](core/src/androidTest/README.md).
 
-Every push to `dev` also publishes a debug build as the rolling
-[`dev-latest` pre-release](https://github.com/anomalyco/opencode-android/releases/tag/dev-latest).
-It installs beside the release app, and its version (Settings, at the bottom) ends with the
-commit it was built from (for example `0.1.0-6be3053`). Each one is signed with a new debug key,
-so uninstall the previous debug build before installing the next.
+## Development and releases
 
-## Build
+See [fork maintenance](docs/fork-maintenance.md) for branch boundaries,
+upstream synchronization, testing, signing and publication. The feature-only patch
+is maintained separately from this distribution branch. Upstream requests are
+discussed in [upstream issues](https://github.com/anomalyco/opencode-android/issues),
+including [font customisation #368](https://github.com/anomalyco/opencode-android/issues/368).
+
+Build using JDK 17 and the required Android SDK:
 
 ```sh
-scripts/check.sh                 # assemble, lint and unit tests for every module (what CI runs)
-./gradlew :app:assembleDebug     # app/build/outputs/apk/debug/app-debug.apk
+scripts/check.sh
+./gradlew :app:assembleRelease :app:lintRelease
 ```
 
-Needs JDK 17 and the Android SDK with platform 37.
+The Gradle release output is unsigned. Do not distribute it as an installable release.
 
-## License
+## License and attribution
 
-OpenCode Android is licensed under the [MIT License](LICENSE).
+Based on OpenCode Android, copyright (c) 2026 Anomaly, under the
+[MIT License](LICENSE). Original license notices and bundled font licenses are
+retained. This unofficial fork is not endorsed by Anomaly.
