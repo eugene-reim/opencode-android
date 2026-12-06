@@ -422,3 +422,10 @@ The initial storage layer imports one TTF/OTF into private no-backup storage, va
 SFNT tables and Android font loading before atomic publication, and identifies it by SHA-256.
 Selection and rendering options use shared keys; missing or corrupt restored files resolve to no
 custom font. No font picker or rendering integration is exposed at this stage.
+
+The Android symbol renderer decorates only supported Private Use Area code points with extra
+Compose spans, keeping source text, selection offsets and existing annotations unchanged.
+Inter and OpenMono still render ordinary text through their original families. Native shaping
+checks glyph ownership rather than accepting Android's system fallback as an imported glyph;
+proportional mono fitting uses measured advances and bounded per-font caches. The renderer is
+not yet wired to settings or transcript surfaces.

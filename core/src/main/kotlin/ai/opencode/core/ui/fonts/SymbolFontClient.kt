@@ -20,7 +20,7 @@ object SymbolFontSharedKeys {
 
 class SymbolFontClient(
     val importFont: suspend (Uri) -> SymbolFontFile,
-    val load: suspend (SymbolFontFile) -> Font?,
+    val load: suspend (SymbolFontFile) -> SymbolFontRenderer?,
     val remove: suspend (SymbolFontFile) -> Unit,
 ) {
     companion object Key : DependencyKey<SymbolFontClient> {
@@ -58,7 +58,7 @@ class SymbolFontClient(
                     withContext(Dispatchers.IO) {
                         val file = storage.verifiedFile(selection)
                         if (file == null) null else try {
-                            Font.Builder(file).build()
+                            createSymbolFontRenderer(context.resources, Font.Builder(file).build())
                         } catch (_: IOException) {
                             null
                         } catch (_: IllegalArgumentException) {
