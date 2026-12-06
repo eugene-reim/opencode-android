@@ -7,7 +7,7 @@ This distribution branch belongs to OpenCode Extended (OCX), an unofficial maint
 Keep feature changes on dedicated `feat/*` branches, distribution changes here,
 and `dev` as a clean upstream mirror. See [fork maintenance](docs/fork-maintenance.md).
 Nerd Fonts support is the first feature, not the project's overall scope.
-Use the fork's read-only build job; never run upstream's Play release automation.
+Use OCX CI for normal checks and OCX release for distribution; never run upstream's Play release automation.
 Cloud signing requires an explicit dispatch and environment approval; a separate
 job prepares a draft release. Publication requires manual review.
 All application architecture and design rules below remain upstream rules.

@@ -45,17 +45,31 @@ Additional symbol fonts relate to existing issue #368.
 
 ## Build and verification
 
-Follow the upstream AGENTS.md rules for application code. The fork-specific workflow
-runs only on the distribution branch. Push builds run checks and produce unsigned
-artifacts with read-only permissions. A manual
-dispatch with a nonempty release_version first runs the same checks, then requests
-approval in the protected release environment before signing in a separate runner.
-The signing job has read-only repository permissions, never checks out or executes
-repository code, and checks the exact build digest, package identity, version and
-signing certificate. A separate job without signing credentials creates a draft
-prerelease; review and publish that draft manually. Keep upstream automation on the
-mirror inactive; do not enable or dispatch its release workflow in the fork. The
-standard runner and fork workflow must be validated on GitHub before relying on them.
+Follow the upstream AGENTS.md rules for application code. Two fork-specific
+workflows run on the distribution branch:
+
+- **OCX CI** runs the complete debug checks on relevant pushes or manual
+  dispatch. Documentation-only pushes do not trigger it. Superseded CI
+  runs are canceled automatically. No release APK is built or signed.
+- **OCX release** is manual-only and runs the same complete debug checks,
+  then assembles and lints an unsigned Release APK. A separate runner
+  signs it after environment approval, and another job creates a draft
+  prerelease. Ordinary CI cannot cancel a release run.
+
+Both build jobs use stable debug version metadata (versionCode 1 and
+versionName 0.1.0-ci), the upstream Maven mirror, and the trusted Gradle
+cache. Release-specific version metadata is applied only during Release
+assembly. Runner resources and command wall time, CPU time and maximum
+resident memory are reported in the logs. Command resource totals may not
+include detached Gradle or Kotlin daemons. Keep the upstream four-worker
+limit until runner measurements justify a different setting.
+
+The signing job has read-only repository permissions, never checks out or
+executes repository code, and checks the exact build digest, package identity,
+version and signing certificate. A separate job without signing credentials
+creates a draft prerelease; review and publish that draft manually.
+Keep upstream automation on the mirror inactive; do not enable or dispatch
+its release workflow in the fork.
 
 Run `scripts/check.sh` for translations, debug assemblies, lint and all JVM tests.
 Run `./gradlew :app:assembleRelease :app:lintRelease` with explicit
@@ -65,10 +79,11 @@ The native runner contains synthetic test fixtures, not production assets.
 
 ## Cloud release workflow
 
-Open Actions > Fork build > Run workflow on the release branch. Enter a version
-name (for example 0.1.0-ocx.1). An empty version runs CI only. Approve the signing
+Open Actions > OCX release > Run workflow on the release branch. Enter a version
+name (for example 0.1.0-ocx.1). For checks only, dispatch OCX CI. Approve the signing
 deployment after inspecting the source revision and build result. The workflow
-uses versionCode 1000 + the workflow run number; do not reset this counter or
+uses versionCode 1000 + the release workflow run number. Keep the existing
+workflow filename (fork-build.yml) and do not reset this counter or
 publish an older draft over a newer version. Re-running a published build must not
 replace its assets. Inspect the signed APK and draft release notes, then publish
 the draft as an experimental prerelease.
