@@ -19,7 +19,7 @@ OCX is a maintained downstream patch set. The [issue tracker](https://github.com
 
 [Milestone](https://github.com/eugene-reim/opencode-android/milestone/2)
 
-- [#5](https://github.com/eugene-reim/opencode-android/issues/5): Investigate full UI and code font customization.
+- [#5](https://github.com/eugene-reim/opencode-android/issues/5): Investigate full UI and code font customization. [Discovery proposal](features/custom-fonts-design.md).
 - [#6](https://github.com/eugene-reim/opencode-android/issues/6): Audit scrolling and streaming performance.
 - [#7](https://github.com/eugene-reim/opencode-android/issues/7): Audit mobile usability.
 
