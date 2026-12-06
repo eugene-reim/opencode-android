@@ -102,3 +102,5 @@ Total: 158 `:app` tests (`./gradlew :app:testDebugUnitTest`), all passing.
 The app root observes the experimental symbol-font preference and selected file. A cancellable
 reducer effect resolves the validated private font and supplies the renderer to content without
 changing theme typography. A disabled experiment or failed load supplies no renderer.
+
+Process startup also prunes orphaned symbol-font files only after the saved selection is confirmed.

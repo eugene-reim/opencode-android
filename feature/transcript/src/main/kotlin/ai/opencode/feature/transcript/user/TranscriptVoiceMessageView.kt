@@ -6,6 +6,7 @@ import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeFonts
 import ai.opencode.feature.transcript.R
+import ai.opencode.core.ui.fonts.SymbolText
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -34,7 +35,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
@@ -213,7 +213,7 @@ private fun VoiceMessage(
             Modifier.padding(top = badgeRoom),
         ) {
             Box {
-                Text(
+                SymbolText(
                     delegation.displayText,
                     style = UserBubbleTextStyle,
                     color = OpenCodeTheme.colors.text,
@@ -307,7 +307,7 @@ private fun VoicePromptPreview(prompt: String) {
             .heightIn(max = 480.dp)
             .verticalScroll(rememberScrollState()),
     ) {
-        Text(
+        SymbolText(
             prompt,
             style = OpenCodeTextStyles.subheadline.copy(fontFamily = OpenCodeFonts.monospace),
             color = OpenCodeTheme.colors.text,

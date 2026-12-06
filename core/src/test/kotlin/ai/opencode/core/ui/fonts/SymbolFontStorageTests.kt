@@ -84,7 +84,7 @@ class SymbolFontStorageTests {
         val file = storage.verifiedFile(saved)!!
         file.writeBytes(fixture(data = 0))
         assertNull(storage.verifiedFile(saved))
-        storage.remove(saved)
+        storage.prune(null)
         assertNull(storage.verifiedFile(saved))
     }
 }

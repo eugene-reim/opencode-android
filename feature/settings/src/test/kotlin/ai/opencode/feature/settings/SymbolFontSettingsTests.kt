@@ -32,8 +32,8 @@ class SymbolFontSettingsTests {
         val store = TestStore(SymbolFontSettingsFeature.State(), SymbolFontSettingsFeature(), this) {
             this[SharedStore] = shared.store
             this[SymbolFontClient] = SymbolFontClient(
-                importFont = { error("Disabled experiment must not import") },
-                load = { null }, remove = {},
+                importFont = { _, _ -> error("Disabled experiment must not import") },
+                load = { null }, prune = {},
             )
         }
         store.send(SymbolFontSettingsFeature.Action.Picked(uri))
@@ -49,8 +49,8 @@ class SymbolFontSettingsTests {
         val store = TestStore(SymbolFontSettingsFeature.State(), SymbolFontSettingsFeature(), this) {
             this[SharedStore] = shared.store
             this[SymbolFontClient] = SymbolFontClient(
-                importFont = { throw SymbolFontImportException(SymbolFontImportError.InvalidFont) },
-                load = { null }, remove = { error("Previous font must not be deleted") },
+                importFont = { _, _ -> throw SymbolFontImportException(SymbolFontImportError.InvalidFont) },
+                load = { null }, prune = { error("Previous font must not be deleted") },
             )
         }
         store.send(SymbolFontSettingsFeature.Action.Picked(uri)) { it.copy(busy = true) }
@@ -68,13 +68,13 @@ class SymbolFontSettingsTests {
         val store = TestStore(SymbolFontSettingsFeature.State(), SymbolFontSettingsFeature(), this) {
             this[SharedStore] = shared.store
             this[SymbolFontClient] = SymbolFontClient(
-                importFont = { error("Not importing") },
-                load = { null }, remove = {},
+                importFont = { _, _ -> error("Not importing") },
+                load = { null }, prune = {},
             )
         }
         store.send(SymbolFontSettingsFeature.Action.Task) { it.copy(busy = true) }
         store.receive(SymbolFontSettingsFeature.Action.Loaded(saved, null)) {
-            it.copy(busy = false, unavailable = true)
+            it.copy(busy = false, previewSelection = saved, unavailable = true)
         }
         store.finish()
         assertEquals(saved, shared.get(SymbolFontSharedKeys.selection))
@@ -89,7 +89,8 @@ class SymbolFontSettingsTests {
         store.send(SymbolFontSettingsFeature.Action.FitMonospace(false))
         assertFalse(shared.get(SymbolFontSharedKeys.preferSymbols))
         assertFalse(shared.get(SymbolFontSharedKeys.fitMonospace))
-        store.send(SymbolFontSettingsFeature.Action.Remove)
+        store.send(SymbolFontSettingsFeature.Action.Remove) { it.copy(busy = true) }
+        store.receive(SymbolFontSettingsFeature.Action.CleanupFinished) { it.copy(busy = false) }
         assertTrue(shared.get(SymbolFontSharedKeys.preferSymbols))
         assertTrue(shared.get(SymbolFontSharedKeys.fitMonospace))
         store.finish()

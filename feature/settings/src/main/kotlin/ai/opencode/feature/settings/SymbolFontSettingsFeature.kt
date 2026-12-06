@@ -3,7 +3,6 @@ package ai.opencode.feature.settings
 import ai.opencode.core.dependencies.Dependency
 import ai.opencode.core.experiments.ExperimentalFeature
 import ai.opencode.core.experiments.key
-import ai.opencode.core.sharing.SharedStore
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
@@ -16,13 +15,12 @@ import ai.opencode.core.ui.fonts.SymbolFontRenderer
 import ai.opencode.core.ui.fonts.SymbolFontSharedKeys
 import android.net.Uri
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 
 class SymbolFontSettingsFeature : Reducer<SymbolFontSettingsFeature.State, SymbolFontSettingsFeature.Action> {
     data class State(
         val busy: Boolean = false,
         val renderer: SymbolFontRenderer? = null,
+        val previewSelection: SymbolFontFile? = null,
         val error: SymbolFontImportError? = null,
         val unavailable: Boolean = false,
     )
@@ -40,7 +38,6 @@ class SymbolFontSettingsFeature : Reducer<SymbolFontSettingsFeature.State, Symbo
     }
 
     private val client by Dependency(SymbolFontClient)
-    private val storage by Dependency(SharedStore)
 
     override fun reduce(state: State, action: Action): Reduced<State, Action> {
         val selection = shared(SymbolFontSharedKeys.selection)
@@ -63,12 +60,7 @@ class SymbolFontSettingsFeature : Reducer<SymbolFontSettingsFeature.State, Symbo
                 if (state.busy || !shared(ExperimentalFeature.symbolFonts.key).value) return Reduced(state)
                 return Reduced(state.copy(busy = true, error = null), Effect.run { send ->
                     try {
-                        val imported = client.importFont(action.uri)
-                        val renderer = client.load(imported)
-                        if (renderer == null) {
-                            if (shared(SymbolFontSharedKeys.selection).value?.digest != imported.digest) client.remove(imported)
-                            send(Action.Failed(SymbolFontImportError.InvalidFont))
-                        } else {
+                        client.importFont(action.uri) { imported, renderer ->
                             send(Action.Imported(imported, renderer))
                         }
                     } catch (cancelled: CancellationException) {
@@ -82,44 +74,28 @@ class SymbolFontSettingsFeature : Reducer<SymbolFontSettingsFeature.State, Symbo
             }
             is Action.Loaded -> {
                 if (selection.value != action.selection) return Reduced(state.copy(busy = false))
-                return Reduced(state.copy(busy = false, renderer = action.renderer, unavailable = action.renderer == null))
+                return Reduced(state.copy(busy = false, renderer = action.renderer, previewSelection = action.selection, unavailable = action.renderer == null))
             }
             is Action.Imported -> {
-                val previous = selection.value
+                if (!shared(ExperimentalFeature.symbolFonts.key).value) return Reduced(state.copy(busy = false))
                 selection.set(action.selection)
-                val next = State(renderer = action.renderer)
-                return cleanup(next, previous?.takeUnless { it.digest == action.selection.digest })
+                return Reduced(State(renderer = action.renderer, previewSelection = action.selection))
             }
             is Action.Failed -> return Reduced(state.copy(busy = false, error = action.error))
             Action.Remove -> {
                 if (state.busy) return Reduced(state)
-                val previous = selection.value
                 selection.set(null)
                 shared(SymbolFontSharedKeys.preferSymbols).set(true)
                 shared(SymbolFontSharedKeys.fitMonospace).set(true)
-                return cleanup(State(), previous)
+                return Reduced(State(busy = true), Effect.run { send ->
+                    client.prune()
+                    send(Action.CleanupFinished)
+                })
             }
             Action.CleanupFinished -> return Reduced(state.copy(busy = false))
             is Action.PreferSymbols -> shared(SymbolFontSharedKeys.preferSymbols).set(action.enabled)
             is Action.FitMonospace -> shared(SymbolFontSharedKeys.fitMonospace).set(action.enabled)
         }
         return Reduced(state)
-    }
-
-    private fun cleanup(state: State, previous: SymbolFontFile?): Reduced<State, Action> {
-        if (previous == null) return Reduced(state)
-        return Reduced(state.copy(busy = true), Effect.run { send ->
-            withContext(Dispatchers.IO) { storage.flush() }
-            if (shared(SymbolFontSharedKeys.selection).value?.digest != previous.digest) {
-                try {
-                    client.remove(previous)
-                } catch (cancelled: CancellationException) {
-                    throw cancelled
-                } catch (_: Exception) {
-                    // A cleanup failure must not invalidate the current selection.
-                }
-            }
-            send(Action.CleanupFinished)
-        })
     }
 }

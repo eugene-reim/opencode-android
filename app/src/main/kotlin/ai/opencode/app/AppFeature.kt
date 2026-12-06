@@ -24,9 +24,6 @@ import ai.opencode.core.store.onChange
 import ai.opencode.core.store.scope
 import ai.opencode.core.strings.localized
 import ai.opencode.core.ui.ThisDevice
-import ai.opencode.core.ui.fonts.SymbolFontClient
-import ai.opencode.core.ui.fonts.SymbolFontFile
-import ai.opencode.core.ui.fonts.SymbolFontRenderer
 import ai.opencode.feature.drawer.HomeConnectionFeature
 import ai.opencode.feature.drawer.HomeFeature
 import ai.opencode.feature.drawer.HomeSnapshotDate
@@ -65,6 +62,9 @@ import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.keepingFirstPrompts
 import ai.opencode.server.remember
+import ai.opencode.core.ui.fonts.SymbolFontClient
+import ai.opencode.core.ui.fonts.SymbolFontFile
+import ai.opencode.core.ui.fonts.SymbolFontRenderer
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope

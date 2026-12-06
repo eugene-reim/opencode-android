@@ -6,6 +6,7 @@ import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.feature.transcript.selection.LocalTranscriptReplySelection
 import ai.opencode.feature.transcript.selection.TranscriptSelectionLeafKey
 import ai.opencode.feature.transcript.selection.transcriptSelectionAnchor
+import ai.opencode.core.ui.fonts.rememberSymbolText
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
 import ai.opencode.core.ui.OpenCodeIcon
@@ -21,7 +22,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import ai.opencode.core.ui.fonts.rememberSymbolText
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue

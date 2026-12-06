@@ -74,9 +74,17 @@ internal class SymbolFontStorage(
         }
     }
 
-    fun remove(selection: SymbolFontFile) {
-        fileFor(selection.digest)?.delete()
+    fun prune(keep: SymbolFontFile?) {
+        val retained = keep?.let { fileFor(it.digest) }
+        directory.listFiles()?.forEach { file ->
+            if (file != retained && (file.name.matches(Regex("[0-9a-f]{64}\\.font")) ||
+                    file.name.startsWith("import-") && file.name.endsWith(".tmp"))) {
+                file.delete()
+            }
+        }
     }
+
+    fun hasFiles(): Boolean = directory.isDirectory
 
     private fun fileFor(digest: String): File? =
         if (digest.matches(Regex("[0-9a-f]{64}"))) File(directory, "$digest.font") else null

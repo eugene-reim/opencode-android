@@ -166,4 +166,4 @@ German stamps writing “08:24” for iOS's “8:24” (`followsTheLocale`).
 Android-only symbol-font rendering decorates PUA glyphs at text presentation, after Markdown
 parsing and before layout. Original text, syntax/link annotations, copy offsets and inline content
 remain unchanged. The plain and selectable user bubbles, Markdown paragraphs/tables/code,
-quotes and tool output share the renderer.
+quotes, voice prompts, link preview text, raw math fallback, run errors and tool output share the renderer.

@@ -12,6 +12,7 @@ import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.feature.media.TranscriptMetrics
 import ai.opencode.feature.media.withinNodeLimit
 import ai.opencode.feature.transcript.R
+import ai.opencode.core.ui.fonts.SymbolText
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -111,7 +112,7 @@ fun RunErrorRow(
                     AgentActivityGlyph(AgentGlyphState("run-error|$id", AgentGlyphState.Phase.Failed, size = orbSize))
                 }
             }
-            Text(error.line, style = OpenCodeTextStyles.body, color = colors.secondaryText)
+            SymbolText(error.line, style = OpenCodeTextStyles.body, color = colors.secondaryText)
         }
     }
 

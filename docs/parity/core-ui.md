@@ -418,16 +418,20 @@ and `ellipsis` (every overflow menu) is the vertical `more_vert`, as on other An
 
 ### Android-only additional symbol fonts
 
-The initial storage layer imports one TTF/OTF into private no-backup storage, validates bounded
-SFNT tables and Android font loading before atomic publication, and identifies it by SHA-256.
+The storage layer imports one TTF/OTF into private no-backup storage, validates bounded SFNT
+tables and Android font loading before atomic publication, and identifies it by SHA-256.
 Selection and rendering options use shared keys; missing or corrupt restored files resolve to no
-custom font. No font picker or rendering integration is exposed at this stage.
+custom font. A process-wide transaction serializes imports, loads and cleanup across windows.
+Cleanup retains all files until the selected preference is confirmed committed by DataStore,
+including on cancellation, and retries on process startup.
 
 The Android symbol renderer decorates only supported Private Use Area code points with extra
 Compose spans, keeping source text, selection offsets and existing annotations unchanged.
-Inter and OpenMono still render ordinary text through their original families. Native shaping
-checks glyph ownership rather than accepting Android's system fallback as an imported glyph;
-proportional mono fitting uses measured advances and bounded per-font caches. The renderer is
+Inter and OpenMono still render ordinary text through their original families. On a background
+dispatcher, bounded SFNT cmap ranges identify candidates and native shaping confirms glyph
+ownership by source identifier and collection index. Unsupported cmaps use a native scan.
+Fonts without owned PUA glyphs are rejected. Proportional mono fitting uses native glyph advances
+and bounded per-font caches; a weak reference allows windows and Settings to share the renderer. The renderer is
 provided to transcript surfaces by the app root, using an in-memory renderer loaded by a
 cancellable reducer effect. Disabled or unavailable fonts retain the original text rendering.
 
@@ -437,3 +441,7 @@ The preview uses the production renderer with both original font families.
 
 Repeated symbols reuse a bounded per-decoration span cache, invalidated on effective style
 changes. The cache retains no transcript text between updates.
+
+The device-only regression runner and original synthetic fixtures live under `core/src/androidTest`.
+See its README for the native coverage, layout and cold-cache checks. Neither the runner nor its
+fixtures are packaged in the application.

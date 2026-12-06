@@ -6,6 +6,10 @@ import ai.opencode.core.ui.OpenCodeShape
 import ai.opencode.core.ui.OpenCodeSheetHandle
 import ai.opencode.core.ui.OpenCodeSurfaces
 import ai.opencode.core.ui.OpenCodeRadius
+import ai.opencode.core.ui.fonts.LocalSymbolFonts
+import ai.opencode.core.ui.fonts.SymbolFontOptions
+import ai.opencode.core.ui.fonts.SymbolFontPresentation
+import ai.opencode.core.ui.fonts.SymbolFontSharedKeys
 import androidx.compose.foundation.BorderStroke
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.diagnostics.HidesFromScreenshots
@@ -20,10 +24,6 @@ import ai.opencode.core.store.rememberScope
 import ai.opencode.core.strings.localized
 import ai.opencode.core.ui.AccessibilityFocusTarget
 import ai.opencode.core.ui.OpenCodeAppTheme
-import ai.opencode.core.ui.fonts.LocalSymbolFonts
-import ai.opencode.core.ui.fonts.SymbolFontOptions
-import ai.opencode.core.ui.fonts.SymbolFontPresentation
-import ai.opencode.core.ui.fonts.SymbolFontSharedKeys
 import ai.opencode.core.ui.OpenCodeFonts
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeIconButton

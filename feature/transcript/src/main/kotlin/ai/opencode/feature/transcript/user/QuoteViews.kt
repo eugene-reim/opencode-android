@@ -10,6 +10,7 @@ import ai.opencode.feature.media.TranscriptMetrics
 import ai.opencode.feature.transcript.R
 import ai.opencode.core.ui.drawerPanHorizontalScroller
 import ai.opencode.server.model.OpenCodeQuote
+import ai.opencode.core.ui.fonts.SymbolText
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -30,9 +31,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
-import ai.opencode.core.ui.fonts.SymbolText
 import androidx.compose.material3.Text
-import ai.opencode.core.ui.fonts.SymbolText
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue

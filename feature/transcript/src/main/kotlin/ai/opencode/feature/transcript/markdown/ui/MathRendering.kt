@@ -9,6 +9,7 @@ import ai.opencode.feature.transcript.selection.transcriptSelectionAnchor
 import ai.opencode.feature.transcript.user.TranscriptDragPayload
 import ai.opencode.feature.transcript.user.TranscriptDragSurfaceStyle
 import ai.opencode.feature.transcript.user.transcriptDragSource
+import ai.opencode.core.ui.fonts.SymbolText
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.util.LruCache
@@ -175,7 +176,7 @@ fun MathDisplayView(math: OpenCodeMarkdownBlock.MathBlock, selection: Transcript
             )
         } else {
             SelectionContainer {
-                Text(math.raw, style = MarkdownStyle.codeTextStyle(codeLeading = 0f), color = colors.text, softWrap = false)
+                SymbolText(math.raw, style = MarkdownStyle.codeTextStyle(codeLeading = 0f), color = colors.text, softWrap = false)
             }
         }
     }

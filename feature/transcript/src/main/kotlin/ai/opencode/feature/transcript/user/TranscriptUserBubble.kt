@@ -3,6 +3,8 @@ package ai.opencode.feature.transcript.user
 import ai.opencode.core.R as CoreR
 import ai.opencode.feature.transcript.rows.LocalRowHeightMotion
 import ai.opencode.feature.transcript.rows.DisclosureMotion
+import ai.opencode.core.ui.fonts.LocalSymbolFonts
+import ai.opencode.core.ui.fonts.SymbolText
 import androidx.compose.animation.core.Animatable
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.haptics.Haptic
@@ -51,8 +53,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import ai.opencode.core.ui.fonts.LocalSymbolFonts
-import ai.opencode.core.ui.fonts.SymbolText
 import androidx.compose.foundation.text.input.OutputTransformation
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.input.TextFieldState

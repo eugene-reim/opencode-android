@@ -48,14 +48,17 @@ fun SymbolFontSettingsView(store: SettingsStore) {
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) send(SymbolFontSettingsFeature.Action.Picked(uri))
     }
-    LaunchedEffect(store) { send(SymbolFontSettingsFeature.Action.Task) }
+    LaunchedEffect(store, selection, state.busy) {
+        if (!state.busy && state.previewSelection != selection) send(SymbolFontSettingsFeature.Action.Task)
+    }
     val density = LocalDensity.current
     val style = OpenCodeTextStyles.body
     val monoStyle = style.copy(fontFamily = OpenCodeFonts.monospace)
     val sample = remember { AnnotatedString("ABC 123  " + listOf(0xF013, 0xEA60, 0xF0001, 0xE0B0, 0xE0B8).joinToString(" ") { String(Character.toChars(it)) }) }
-    val previews = remember(state.renderer, prefer, fit, density, style, monoStyle) {
+    val previews = remember(state.renderer, state.previewSelection, selection, prefer, fit, density, style, monoStyle) {
         listOf(style, monoStyle).map { fontStyle ->
-            state.renderer?.decorate(sample, fontStyle, density, SymbolFontOptions(prefer, fit)) ?: sample
+            state.renderer?.takeIf { state.previewSelection == selection }
+                ?.decorate(sample, fontStyle, density, SymbolFontOptions(prefer, fit)) ?: sample
         }
     }
     val advancedState = stringResource(if (advanced) R.string.settings_symbol_font_expanded else R.string.settings_symbol_font_collapsed)
@@ -65,7 +68,7 @@ fun SymbolFontSettingsView(store: SettingsStore) {
         SymbolFontImportError.InvalidFont -> stringResource(R.string.settings_symbol_font_invalid)
         SymbolFontImportError.TooLarge -> stringResource(R.string.settings_symbol_font_too_large)
         SymbolFontImportError.Unreadable -> stringResource(R.string.settings_symbol_font_unreadable)
-        null -> if (state.unavailable) stringResource(R.string.settings_symbol_font_unavailable) else null
+        null -> if (state.unavailable && state.previewSelection == selection) stringResource(R.string.settings_symbol_font_unavailable) else null
     }
     SettingsPageScaffold(title = stringResource(R.string.settings_symbol_fonts_title), store = store, contentMaxWidth = 720.dp) {
         settingsSection(key = "symbol-font", footer = footerText(description)) {

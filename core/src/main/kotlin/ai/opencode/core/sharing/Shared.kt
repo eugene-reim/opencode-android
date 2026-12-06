@@ -131,6 +131,14 @@ class SharedStore internal constructor(private val bytes: SharedBytes) {
     /** Waits for every pending write (backgrounding, tests). */
     fun flush() = bytes.flush()
 
+    /** Reads the committed preference after queued writes, for irreversible file cleanup. */
+    internal fun <T> isAppStoragePersisted(key: SharedKey<T>, expected: T): Boolean {
+        require(key.storage == SharedStorageKind.AppStorage)
+        val data = bytes.readCommittedPreference(key.id)
+        val saved = if (data == null) key.default else json.decodeFromString(key.serializer, data.decodeToString())
+        return saved == expected
+    }
+
     /**
      * Whether [key] has a saved value, not just its default. For one-time migrations of keys
      * earlier builds wrote.
@@ -164,6 +172,7 @@ internal interface SharedBytes {
      * file keys and skips in-memory keys entirely.
      */
     fun writeEncoded(kind: SharedStorageKind, id: String, encode: () -> ByteArray) = write(kind, id, encode())
+    fun readCommittedPreference(id: String): ByteArray? = read(SharedStorageKind.AppStorage, id)
     fun flush() {}
 }
 

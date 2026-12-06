@@ -3,6 +3,7 @@ package ai.opencode.feature.transcript.links
 import ai.opencode.core.motion.MotionTunables
 import ai.opencode.core.motion.motionBlurReveal
 import ai.opencode.core.motion.rememberReduceMotion
+import ai.opencode.core.ui.fonts.SymbolText
 import ai.opencode.feature.media.LinkPreview
 import ai.opencode.feature.media.LinkPreviewStore
 import ai.opencode.feature.transcript.TranscriptEntry
@@ -11,7 +12,6 @@ import ai.opencode.feature.transcript.list.TranscriptItemID
 import ai.opencode.feature.transcript.list.TranscriptListSnapshot
 import ai.opencode.feature.transcript.markdown.OpenCodeMarkdownBlock
 import androidx.compose.foundation.layout.Box
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -159,13 +159,13 @@ internal fun LinkPreviewTextTransition(
     // text; their leading/trailing anchor belongs to the slot.
     Layout(
         content = {
-            Text(
+            SymbolText(
                 current ?: AnnotatedString(""),
                 Modifier.motionBlurReveal(opacity.toFloat(), maxBlur = MotionTunables.blurSubtle.value, reduceMotion = reduceMotion),
                 style = style, maxLines = maxLines, overflow = overflow, softWrap = softWrap,
             )
             for ((text, layerOpacity) in overlays) {
-                Text(
+                SymbolText(
                     text!!,
                     Modifier
                         .graphicsLayer { alpha = layerOpacity.toFloat() }

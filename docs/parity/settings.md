@@ -303,7 +303,8 @@ Total: 101 settings tests, all passing. Robolectric (test-only, `isIncludeAndroi
 
 Appearance > Fonts is gated by the off-by-default Additional Symbol Fonts experiment.
 The reducer owns import, selection, removal and recovery; the page uses the platform document
-picker and displays a live sample. Ordinary interface and monospace fonts remain unchanged.
+picker and displays a live sample. The imported face is accepted only when it owns a PUA glyph.
+Changes in another window refresh the preview. Ordinary interface and monospace fonts remain unchanged.
 
 The Fonts page uses the shared settings scaffold and a centered 720 dp content cap. The
 Appearance row follows Mode and Theme and shows the imported filename; the preview uses

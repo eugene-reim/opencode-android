@@ -4,6 +4,7 @@ plugins {
 
 android {
     namespace = "ai.opencode.core"
+    defaultConfig.testInstrumentationRunner = "ai.opencode.core.ui.fonts.SymbolFontInstrumentation"
     // Shared test support (TestIsolationGuard, eventually) for every module's unit tests.
     testFixtures { enable = true }
 }

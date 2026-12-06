@@ -34,6 +34,7 @@ import ai.opencode.feature.transcript.rows.isAccessibilityTextSize
 import ai.opencode.feature.transcript.rows.rowHitTarget
 import ai.opencode.feature.transcript.user.TranscriptDragPayload
 import ai.opencode.feature.transcript.user.transcriptDragSource
+import ai.opencode.core.ui.fonts.SymbolText
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
@@ -517,7 +518,7 @@ class LinkPreviewSummary(preview: LinkPreview, palette: LinkPreviewPalette) {
 private fun LinkPreviewSiteLine(preview: LinkPreview, site: String) {
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
         SiteIconSlot(preview.icon, side = 14.dp)
-        Text(
+        SymbolText(
             site,
             style = OpenCodeTextStyles.footnote,
             color = OpenCodeTheme.colors.secondaryText,
@@ -665,9 +666,9 @@ private fun LinkPreviewDetail(preview: LinkPreview) {
             val text = summary.text
             val title = summary.title
             if (text != null) {
-                Text(text, style = OpenCodeTextStyles.subheadline, color = palette.primary, maxLines = if (large) 4 else 2, overflow = TextOverflow.Ellipsis)
+                SymbolText(text, style = OpenCodeTextStyles.subheadline, color = palette.primary, maxLines = if (large) 4 else 2, overflow = TextOverflow.Ellipsis)
             } else if (title != null) {
-                Text(
+                SymbolText(
                     title,
                     style = if (summary.isPending || summary.isPlain) OpenCodeTextStyles.subheadline
                     else OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.SemiBold),
@@ -677,7 +678,7 @@ private fun LinkPreviewDetail(preview: LinkPreview) {
                 )
             }
             summary.facts?.let { facts ->
-                Text(facts, style = OpenCodeTextStyles.footnote, color = palette.secondary, maxLines = if (large) 2 else 1, overflow = TextOverflow.Ellipsis)
+                SymbolText(facts, style = OpenCodeTextStyles.footnote, color = palette.secondary, maxLines = if (large) 2 else 1, overflow = TextOverflow.Ellipsis)
             }
         }
     }
@@ -689,14 +690,14 @@ private fun DetailSiteLine(summary: LinkPreviewSummary, palette: LinkPreviewPale
     val style = OpenCodeTextStyles.caption1
     Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
         summary.name?.let { name ->
-            Text(name, style = style.copy(fontWeight = FontWeight.SemiBold), color = palette.primary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            SymbolText(name, style = style.copy(fontWeight = FontWeight.SemiBold), color = palette.primary, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         if (summary.site.isNotEmpty()) {
-            Text(summary.site, Modifier.weight(1f, fill = false), style = style, color = palette.secondary, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+            SymbolText(summary.site, Modifier.weight(1f, fill = false), style = style, color = palette.secondary, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
         }
         summary.reference?.let { reference ->
             // Only a SHA changes face, and it keeps the caption's size.
-            Text(
+            SymbolText(
                 reference,
                 style = if (summary.referenceIsCode) style.copy(fontFamily = OpenCodeFonts.monospace) else style,
                 color = palette.tertiary,
@@ -811,7 +812,7 @@ fun LinkPreviewCard(preview: LinkPreview, modifier: Modifier = Modifier) {
                 }
                 Column(Modifier.padding(PaddingValues(start = 14.dp, top = 10.dp, end = 14.dp, bottom = 12.dp)), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     summary.title?.let { title ->
-                        Text(
+                        SymbolText(
                             title,
                             style = OpenCodeTextStyles.callout.copy(fontWeight = FontWeight.SemiBold),
                             color = palette.primary,

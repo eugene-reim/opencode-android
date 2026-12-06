@@ -30,7 +30,7 @@ class SymbolFontRuntimeTests {
         var cancelled = false
         val store = shared.appStore(shared.appState(), this) {
             this[SymbolFontClient] = SymbolFontClient(
-                importFont = { error("Not importing") },
+                importFont = { _, _ -> error("Not importing") },
                 load = { selection ->
                     if (selection == first) {
                         try {
@@ -40,7 +40,7 @@ class SymbolFontRuntimeTests {
                         }
                     } else null
                 },
-                remove = {},
+                prune = {},
             )
         }
         store.send(AppFeature.Action.SymbolFontRequested(first)) { it.copy(symbolFontSelection = first) }

@@ -12,6 +12,7 @@ import ai.opencode.feature.transcript.markdown.withMarkdownStream
 import ai.opencode.server.EventBatcherHooks
 import ai.opencode.server.retry.AppPhase
 import ai.opencode.server.retry.AppPhases
+import ai.opencode.core.ui.fonts.SymbolFontClient
 import android.app.Application
 import androidx.core.os.UserManagerCompat
 import androidx.work.Configuration
@@ -86,6 +87,7 @@ class OpenCodeApplication : Application(), Configuration.Provider {
         val voiceActivity = dependency(VoiceLiveActivityClient)
         val dictationActivity = dependency(DictationLiveActivityClient)
         val sessionActivity = dependency(SessionLiveActivityClient)
+        launchScope.launch { dependency(SymbolFontClient).prune() }
         launchScope.launch { voiceActivity.endAll() }
         launchScope.launch { dictationActivity.endAll() }
         launchScope.launch { sessionActivity.endAll() }

@@ -100,6 +100,11 @@ internal class LiveSharedBytes private constructor(private val context: Context)
         }
     }
 
+    override fun readCommittedPreference(id: String): ByteArray? =
+        io.submit<ByteArray?> {
+            runBlocking { dataStore.data.first()[stringPreferencesKey(id)]?.encodeToByteArray() }
+        }.get(5, TimeUnit.SECONDS)
+
     override fun flush() {
         val done = java.util.concurrent.CountDownLatch(1)
         io.execute { done.countDown() }
