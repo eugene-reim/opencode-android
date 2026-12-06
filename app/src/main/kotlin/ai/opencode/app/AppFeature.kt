@@ -24,6 +24,9 @@ import ai.opencode.core.store.onChange
 import ai.opencode.core.store.scope
 import ai.opencode.core.strings.localized
 import ai.opencode.core.ui.ThisDevice
+import ai.opencode.core.ui.fonts.SymbolFontClient
+import ai.opencode.core.ui.fonts.SymbolFontFile
+import ai.opencode.core.ui.fonts.SymbolFontRenderer
 import ai.opencode.feature.drawer.HomeConnectionFeature
 import ai.opencode.feature.drawer.HomeFeature
 import ai.opencode.feature.drawer.HomeSnapshotDate
@@ -62,6 +65,7 @@ import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.keepingFirstPrompts
 import ai.opencode.server.remember
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
@@ -132,6 +136,8 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         val savedServers: Shared<List<OpenCodeServer>>,
         val cachedHomeSnapshots: Shared<Map<String, CachedHomeSnapshot>>,
         val lastViewedSessionIDs: Shared<Map<String, String>>,
+        val symbolFontSelection: SymbolFontFile? = null,
+        val symbolFontRenderer: SymbolFontRenderer? = null,
     ) {
         sealed interface Connection {
             data object Idle : Connection
@@ -460,6 +466,8 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
 
     sealed interface Action {
         data object Task : Action
+        data class SymbolFontRequested(val selection: SymbolFontFile?) : Action
+        data class SymbolFontLoaded(val selection: SymbolFontFile, val renderer: SymbolFontRenderer?) : Action
         data class ForegroundChanged(val isInForeground: Boolean) : Action
         data class ServerURLChanged(val value: String) : Action
         data class UsernameChanged(val value: String) : Action
@@ -514,7 +522,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         data class ServerSwitchTimedOut(val attemptID: Int) : Action
     }
 
-    internal enum class CancelID { Health, Home, Notification, SystemActions, SystemSession, SwitchTimeout }
+    internal enum class CancelID { Health, Home, Notification, SystemActions, SystemSession, SwitchTimeout, SymbolFont }
 
     private val core = Reducer<State, Action> { state, action -> reduceCore(state, action) }
 
@@ -609,6 +617,27 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             // With no last-used server, wait for a scan or an explicit selection.
             else Reduced(state)
         }
+        is Action.SymbolFontRequested -> {
+            val selection = action.selection
+            val next = state.copy(symbolFontSelection = selection, symbolFontRenderer = null)
+            if (selection == null) Reduced(next, Effect.cancel(CancelID.SymbolFont))
+            else {
+                val client = dependency(SymbolFontClient)
+                Reduced(next, Effect.run<Action> { send ->
+                    val renderer = try {
+                        client.load(selection)
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (_: Exception) {
+                        null
+                    }
+                    send(Action.SymbolFontLoaded(selection, renderer))
+                }.cancellable(CancelID.SymbolFont, cancelInFlight = true))
+            }
+        }
+        is Action.SymbolFontLoaded -> Reduced(
+            if (state.symbolFontSelection == action.selection) state.copy(symbolFontRenderer = action.renderer) else state,
+        )
         is Action.ForegroundChanged -> {
             if (state.isInForeground != action.isInForeground) AppLog.app.info { if (action.isInForeground) "Foreground" else "Background" }
             Reduced(state.copy(isInForeground = action.isInForeground))

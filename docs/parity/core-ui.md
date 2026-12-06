@@ -428,8 +428,9 @@ Compose spans, keeping source text, selection offsets and existing annotations u
 Inter and OpenMono still render ordinary text through their original families. Native shaping
 checks glyph ownership rather than accepting Android's system fallback as an imported glyph;
 proportional mono fitting uses measured advances and bounded per-font caches. The renderer is
-not yet wired to settings or transcript surfaces.
+provided to transcript surfaces by the app root, using an in-memory renderer loaded by a
+cancellable reducer effect. Disabled or unavailable fonts retain the original text rendering.
 
 Settings exposes the imported symbol font through an Android-only experimental Appearance page,
 with a system document picker, preview, removal and optional conflict/monospace controls.
-The preview uses the production renderer; transcript integration remains a separate step.
+The preview uses the production renderer with both original font families.

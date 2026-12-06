@@ -160,3 +160,10 @@ Total (`./gradlew :feature:transcript:testDebugUnitTest`): 230 tests, 1 skipped 
 Bugs the ported tests found, fixed: inline code drawn at body size instead of `.subheadline`
 (`inlineCodeInHeadingsUses…`); bare URLs not linked like Foundation's Markdown (InlineLinkIcons);
 German stamps writing “08:24” for iOS's “8:24” (`followsTheLocale`).
+
+### Android-only additional symbol fonts
+
+Android-only symbol-font rendering decorates PUA glyphs at text presentation, after Markdown
+parsing and before layout. Original text, syntax/link annotations, copy offsets and inline content
+remain unchanged. The plain and selectable user bubbles, Markdown paragraphs/tables/code,
+quotes and tool output share the renderer.

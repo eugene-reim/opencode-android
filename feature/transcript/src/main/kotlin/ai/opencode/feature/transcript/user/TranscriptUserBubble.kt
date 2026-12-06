@@ -51,6 +51,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import ai.opencode.core.ui.fonts.LocalSymbolFonts
+import ai.opencode.core.ui.fonts.SymbolText
+import androidx.compose.foundation.text.input.OutputTransformation
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
@@ -432,7 +435,7 @@ private fun UserBubbleText(text: String, maxLines: Int, modifier: Modifier) {
     // Android lays out every line past maxLines unless it ellipsizes; the ellipsis sits under the fold.
     val overflow = if (maxLines == Int.MAX_VALUE) TextOverflow.Clip else TextOverflow.Ellipsis
     if (marked == null) {
-        Text(shown, style = UserBubbleTextStyle, color = colors.text, overflow = overflow, maxLines = maxLines, modifier = modifier)
+        SymbolText(shown, style = UserBubbleTextStyle, color = colors.text, overflow = overflow, maxLines = maxLines, modifier = modifier)
         return
     }
     val style = currentMarkdownStyle()
@@ -524,10 +527,24 @@ private fun UserBubbleSelectableText(text: String, isPending: Boolean, onCopy: (
     DisposableEffect(toolbar) { onDispose { toolbar.dismiss() } }
     SelectionBackHandler { end() }
 
+    val symbolFonts = LocalSymbolFonts.current
+    val density = LocalDensity.current
+    val transformation = remember(symbolFonts, density) {
+        symbolFonts?.let { presentation ->
+            OutputTransformation {
+                val decorated = presentation.renderer.decorate(
+                    androidx.compose.ui.text.AnnotatedString(asCharSequence().toString()),
+                    UserBubbleTextStyle, density, presentation.options,
+                )
+                for (span in decorated.spanStyles) addStyle(span.item, span.start, span.end)
+            }
+        }
+    }
     CompositionLocalProvider(LocalTextToolbar provides toolbar) {
         BasicTextField(
             state = state,
             readOnly = true,
+            outputTransformation = transformation,
             textStyle = UserBubbleTextStyle.copy(color = OpenCodeTheme.colors.text.copy(alpha = if (isPending) 0.6f else 1f)),
             modifier = modifier
                 .focusRequester(focus)

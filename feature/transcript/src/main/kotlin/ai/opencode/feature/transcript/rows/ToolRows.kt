@@ -60,6 +60,7 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Text
+import ai.opencode.core.ui.fonts.SymbolText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -153,9 +154,9 @@ internal fun SubagentToolView(call: OpenCodeToolCall, subagents: Map<String, Tra
             AgentActivityGlyph(AgentGlyphState(childID, phase, needsInput = child?.needsInput == true), Modifier.clearAndSetSemantics {})
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(TranscriptMetrics.compact)) {
-            Text(name, style = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.Medium), color = colors.text)
+            SymbolText(name, style = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.Medium), color = colors.text)
             (child?.title ?: call.input.obj?.get("description")?.string)?.let {
-                Text(it, style = OpenCodeTextStyles.subheadline, color = colors.secondaryText)
+                SymbolText(it, style = OpenCodeTextStyles.subheadline, color = colors.secondaryText)
             }
             if (failed) {
                 Text(failedLabel, style = OpenCodeTextStyles.caption1.copy(fontWeight = FontWeight.Medium), color = colors.danger)
@@ -182,7 +183,7 @@ private fun InlineToolGroupHeaderLabel(header: InlineToolGroupHeader, expanded: 
             if (header.failed > 0) withStyle(SpanStyle(color = colors.danger)) { append(" · $failedCount") }
             header.cue?.let { withStyle(SpanStyle(color = colors.secondaryText)) { append(" · $it") } }
         }
-        Text(text, modifier, style = style)
+        SymbolText(text, modifier, style = style)
     } else {
         // Top-aligned, not by baseline: the pieces share one style, so their baselines already
         // agree (RollingNumber's canvas rounds its ascender up, under a pixel). Baseline alignment
@@ -194,7 +195,7 @@ private fun InlineToolGroupHeaderLabel(header: InlineToolGroupHeader, expanded: 
             // RollingNumber falls back to plain text when it doesn't fit (iOS `ViewThatFits`).
             RollingNumber(header.title, Modifier.inlineRowPulse(header.isRunning), style = style, color = colors.secondaryText)
             header.detail?.let {
-                Text(
+                SymbolText(
                     it,
                     Modifier.weight(1f, fill = false).padding(start = 6.dp),
                     style = style,
@@ -207,7 +208,7 @@ private fun InlineToolGroupHeaderLabel(header: InlineToolGroupHeader, expanded: 
                 RollingNumber(" · $failedCount", style = style, color = colors.danger)
             }
             header.cue?.let {
-                Text(" · $it", style = style, color = colors.secondaryText, maxLines = 1, softWrap = false)
+                SymbolText(" · $it", style = style, color = colors.secondaryText, maxLines = 1, softWrap = false)
             }
             // The desktop's disclosure chevron.
             val reducedMotion = rememberReduceMotion()
@@ -433,7 +434,7 @@ private fun toolGlyph(row: InlineToolRow): String {
 private fun RowScope.InlineRowText(row: InlineToolRow, style: TextStyle, onDetailFits: (Boolean) -> Unit) {
     val colors = OpenCodeTheme.colors
     run {
-        Text(
+        SymbolText(
             row.name,
             Modifier.alignByBaseline().inlineRowPulse(row.isRunning),
             style = style.copy(fontWeight = FontWeight.Medium),
@@ -442,7 +443,7 @@ private fun RowScope.InlineRowText(row: InlineToolRow, style: TextStyle, onDetai
         val detail = row.detail
         if (detail != null) {
             val unlimited = isAccessibilityTextSize()
-            Text(
+            SymbolText(
                 detail,
                 Modifier.alignByBaseline().weight(1f, fill = false),
                 style = if (row.detailIsCommand) TranscriptFonts.toolFont else style,
@@ -528,7 +529,7 @@ private fun ToolBody(entry: TranscriptEntry, id: String, call: OpenCodeToolCall,
             val patch = file.patch ?: continue
             val lines = remember(patch) { DiffPreviewLines.lines(patch, limit = Int.MAX_VALUE) }
             if (diffs.size > 1) {
-                Text(file.path, Modifier.padding(start = TranscriptMetrics.standard, top = TranscriptMetrics.standard, end = TranscriptMetrics.standard), style = TranscriptFonts.toolFont, color = colors.secondaryText)
+                SymbolText(file.path, Modifier.padding(start = TranscriptMetrics.standard, top = TranscriptMetrics.standard, end = TranscriptMetrics.standard), style = TranscriptFonts.toolFont, color = colors.secondaryText)
             }
             Folded(entry, "$id-diff-${file.path}", lines.size, Modifier.padding(horizontal = TranscriptMetrics.standard)) { limit ->
                 DiffPreview(lines.take(limit), Modifier.padding(vertical = TranscriptMetrics.clustered), wraps = true)
@@ -547,7 +548,7 @@ private fun ToolBody(entry: TranscriptEntry, id: String, call: OpenCodeToolCall,
                 Column(Modifier.fillMaxWidth().padding(TranscriptMetrics.standard), verticalArrangement = Arrangement.spacedBy(TranscriptMetrics.compact)) {
                     if (command != null) WrappedCode(command, colors.text)
                     for ((key, value) in arguments) {
-                        Text(
+                        SymbolText(
                             buildAnnotatedString {
                                 withStyle(SpanStyle(color = colors.secondaryText)) { append("$key  ") }
                                 withStyle(SpanStyle(color = colors.text)) { append(value) }
@@ -570,13 +571,13 @@ private fun ToolBody(entry: TranscriptEntry, id: String, call: OpenCodeToolCall,
                 if (output.isNotEmpty()) FoldedCode(entry, "$id-output", output, colors.secondaryText)
                 if (call.decline != null) {
                     call.declineReason?.let { reason ->
-                        SelectionContainer { Text(reason, style = TranscriptFonts.toolFont, color = colors.secondaryText) }
+                        SelectionContainer { SymbolText(reason, style = TranscriptFonts.toolFont, color = colors.secondaryText) }
                     }
                 } else {
                     call.error?.let { error ->
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             OpenCodeIcon("exclamationmark.circle.fill", contentDescription = null, Modifier.padding(top = 1.dp), size = 14.dp, tint = colors.danger)
-                            SelectionContainer { Text(error, style = TranscriptFonts.toolFont, color = colors.danger) }
+                            SelectionContainer { SymbolText(error, style = TranscriptFonts.toolFont, color = colors.danger) }
                         }
                     }
                 }
@@ -601,7 +602,7 @@ private fun ToolBody(entry: TranscriptEntry, id: String, call: OpenCodeToolCall,
                 val name = file.name
                 val style = OpenCodeTextStyles.footnote.copy(fontWeight = FontWeight.Medium)
                 OpenCodeIcon(file.symbolName, contentDescription = null, size = OpenCodeIconSize.small, tint = colors.secondaryText)
-                Text(stringResource(R.string.transcript_open_named, name), Modifier.weight(1f), style = style, color = colors.text, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+                SymbolText(stringResource(R.string.transcript_open_named, name), Modifier.weight(1f), style = style, color = colors.text, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
                 OpenCodeIcon("chevron.right", contentDescription = null, size = 14.dp, tint = colors.tertiaryText)
             }
         }
@@ -610,7 +611,7 @@ private fun ToolBody(entry: TranscriptEntry, id: String, call: OpenCodeToolCall,
 
 @Composable
 private fun WrappedCode(text: String, color: Color, maxLines: Int = Int.MAX_VALUE) {
-    Text(text, Modifier.fillMaxWidth(), style = TranscriptFonts.toolFont, color = color, maxLines = maxLines, overflow = TextOverflow.Clip)
+    SymbolText(text, Modifier.fillMaxWidth(), style = TranscriptFonts.toolFont, color = color, maxLines = maxLines, overflow = TextOverflow.Clip)
 }
 
 // Answered questions
@@ -645,7 +646,7 @@ private fun InlineQuestionView(entry: TranscriptEntry, id: String, call: OpenCod
             }
         val headerModifier = Modifier.fillMaxWidth().rowHitTarget(target = target)
         if (isAccessibilityTextSize()) {
-            Text(
+            SymbolText(
                 buildAnnotatedString {
                     withStyle(SpanStyle(color = colors.secondaryText)) { append(lead) }
                     if (!expanded && value != null) withStyle(SpanStyle(color = colors.text)) { append(" · $value") }
@@ -658,10 +659,10 @@ private fun InlineQuestionView(entry: TranscriptEntry, id: String, call: OpenCod
             // AnimatedVisibility adds or drops its text crashes compose-ui 1.12.1 (b/549552303;
             // see InlineToolGroupHeaderLabel).
             Row(headerModifier) {
-                Text(lead, style = style, color = colors.secondaryText, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                SymbolText(lead, style = style, color = colors.secondaryText, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 if (value != null) {
                     AnimatedVisibility(!expanded, Modifier.weight(1f, fill = false), enter = DisclosedTransition.enter, exit = DisclosedTransition.exit) {
-                        Text(" · $value", style = style, color = colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        SymbolText(" · $value", style = style, color = colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
             }
@@ -687,7 +688,7 @@ private fun InlineQuestionLine(line: InlineQuestion.Line) {
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         SelectionContainer(Modifier.alignByBaseline().weight(1f, fill = false)) {
-            Text(
+            SymbolText(
                 line.text,
                 style = if (line.kind == InlineQuestion.Line.Kind.Header) {
                     OpenCodeTextStyles.caption1.copy(fontWeight = FontWeight.SemiBold)

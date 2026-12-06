@@ -7,7 +7,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Text
+import ai.opencode.core.ui.fonts.SymbolText
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -35,7 +35,7 @@ fun DiffPreview(lines: List<DiffPreviewLines.Line>, modifier: Modifier = Modifie
                 DiffPreviewLines.Kind.Removed -> stringResource(R.string.media_diff_removed_description, body)
                 DiffPreviewLines.Kind.Context, DiffPreviewLines.Kind.Hunk -> body
             }
-            Text(
+            SymbolText(
                 line.text.ifEmpty { " " },
                 style = OpenCodeTextStyles.footnote.copy(fontFamily = OpenCodeFonts.monospace),
                 color = foreground,

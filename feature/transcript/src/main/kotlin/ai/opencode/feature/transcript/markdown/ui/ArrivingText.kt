@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import ai.opencode.core.ui.fonts.rememberSymbolText
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -137,6 +138,7 @@ internal fun ArrivingText(
     // Web, pairing and session links hold to media's link menu; file links stay this text's own
     // (tap opens the viewer).
     val linkMenu = remember { LinkMenuHandler { action, url -> MarkdownLinkActions.perform(action, url, send) } }
+    val displayedText = rememberSymbolText(presented.text, style)
     val menuText = remember(presented.text) { linkMenuText(presented.text) }
     // A paragraph with menu links has one TalkBack node for the links' actions and Quote, the link
     // menu's (an action on the Text too makes TalkBack stop there, short of the links').
@@ -171,7 +173,7 @@ internal fun ArrivingText(
         // minimum target; the gesture below keeps touches that miss the glyphs from them.
         CompositionLocalProvider(LocalViewConfiguration provides touchTargets) {
             Text(
-                text = presented.text,
+                text = displayedText,
                 style = style,
                 color = color,
                 softWrap = softWrap,

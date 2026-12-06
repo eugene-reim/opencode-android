@@ -20,6 +20,10 @@ import ai.opencode.core.store.rememberScope
 import ai.opencode.core.strings.localized
 import ai.opencode.core.ui.AccessibilityFocusTarget
 import ai.opencode.core.ui.OpenCodeAppTheme
+import ai.opencode.core.ui.fonts.LocalSymbolFonts
+import ai.opencode.core.ui.fonts.SymbolFontOptions
+import ai.opencode.core.ui.fonts.SymbolFontPresentation
+import ai.opencode.core.ui.fonts.SymbolFontSharedKeys
 import ai.opencode.core.ui.OpenCodeFonts
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeIconButton
@@ -89,6 +93,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
@@ -174,42 +179,64 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
         store.send(AppFeature.Action.ClientTools(ClientToolsFeature.Action.ToolsChanged(clientTools)))
     }
     OpenCodeAppTheme {
-        // Media's file viewer renders Markdown files with the transcript's renderer.
-        TranscriptMediaProviders {
-        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-            if (hasHome) {
-                val home = store.rememberScope<AppFeature.State, AppFeature.Action, HomeFeature.State, HomeFeature.Action>(
-                    state = { it.home ?: HomeFeature.State.placeholder(OpenCodeServer(url = "", username = "", password = "")) },
-                    action = AppFeature.Action::Home,
-                )
-                // Composed as soon as it loads, under the onboarding's Pairing and Connected beats,
-                // so the onboarding fades off a Home that is already drawn.
-                val covered = if (showsResonance) Modifier.clearAndSetSemantics {} else Modifier
-                Box(covered) {
-                    // The app's one media root: the fullscreen viewer covers the whole Home.
-                    MediaView { HomeView(home) }
+        AppSymbolFontProvider(store) {
+            // Media's file viewer renders Markdown files with the transcript's renderer.
+            TranscriptMediaProviders {
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                    if (hasHome) {
+                        val home = store.rememberScope<AppFeature.State, AppFeature.Action, HomeFeature.State, HomeFeature.Action>(
+                            state = { it.home ?: HomeFeature.State.placeholder(OpenCodeServer(url = "", username = "", password = "")) },
+                            action = AppFeature.Action::Home,
+                        )
+                        // Composed as soon as it loads, under the onboarding's Pairing and Connected beats,
+                        // so the onboarding fades off a Home that is already drawn.
+                        val covered = if (showsResonance) Modifier.clearAndSetSemantics {} else Modifier
+                        Box(covered) {
+                            // The app's one media root: the fullscreen viewer covers the whole Home.
+                            MediaView { HomeView(home) }
+                        }
+                    } else if (!showsResonance) {
+                        ConnectionView(store)
+                    }
+                    // The first run's onboarding, over the app while its first pairing lands: one view
+                    // from Scan to Connected, so the field never restarts.
+                    AnimatedVisibility(
+                        visible = showsResonance,
+                        enter = fadeIn(MotionRole.Surface.animation(reduceMotion = reduceMotion)),
+                        exit = fadeOut(MotionRole.Surface.animation(MotionPhase.Exit, reduceMotion = reduceMotion)),
+                    ) {
+                        ResonanceOverlay(store, isLeaving = !showsResonance)
+                    }
+                    // Over Home too: the drawer adds and edits servers without leaving it. The onboarding
+                    // opens the full form too, when an address it was given fails.
+                    if (isEditingServer) ServerFormSheet(store)
+                    // The onboarding draws its own scanner, pairing prompt and pairing errors.
+                    if (isScanning && !showsResonance) PairingScannerPresenter(store)
+                    AppAlerts(store, showsResonance)
                 }
-            } else if (!showsResonance) {
-                ConnectionView(store)
             }
-            // The first run's onboarding, over the app while its first pairing lands: one view
-            // from Scan to Connected, so the field never restarts.
-            AnimatedVisibility(
-                visible = showsResonance,
-                enter = fadeIn(MotionRole.Surface.animation(reduceMotion = reduceMotion)),
-                exit = fadeOut(MotionRole.Surface.animation(MotionPhase.Exit, reduceMotion = reduceMotion)),
-            ) {
-                ResonanceOverlay(store, isLeaving = !showsResonance)
-            }
-            // Over Home too: the drawer adds and edits servers without leaving it. The onboarding
-            // opens the full form too, when an address it was given fails.
-            if (isEditingServer) ServerFormSheet(store)
-            // The onboarding draws its own scanner, pairing prompt and pairing errors.
-            if (isScanning && !showsResonance) PairingScannerPresenter(store)
-            AppAlerts(store, showsResonance)
-        }
         }
     }
+}
+
+@Composable
+private fun AppSymbolFontProvider(
+    store: StoreOf<AppFeature.State, AppFeature.Action>,
+    content: @Composable () -> Unit,
+) {
+    val symbolFontsEnabled by remember { shared(ExperimentalFeature.symbolFonts.key).flow }.collectAsState()
+    val symbolFontSelection by remember { shared(SymbolFontSharedKeys.selection).flow }.collectAsState()
+    val activeSymbolFont = symbolFontSelection.takeIf { symbolFontsEnabled }
+    val preferSymbols by remember { shared(SymbolFontSharedKeys.preferSymbols).flow }.collectAsState()
+    val fitSymbols by remember { shared(SymbolFontSharedKeys.fitMonospace).flow }.collectAsState()
+    val loadedSelection by store.observe { it.symbolFontSelection }
+    val renderer by store.observe { it.symbolFontRenderer }
+    LaunchedEffect(store, activeSymbolFont) { store.send(AppFeature.Action.SymbolFontRequested(activeSymbolFont)) }
+    val symbolPresentation = remember(activeSymbolFont, loadedSelection, renderer, preferSymbols, fitSymbols) {
+        renderer?.takeIf { activeSymbolFont != null && loadedSelection == activeSymbolFont }
+            ?.let { SymbolFontPresentation(it, SymbolFontOptions(preferSymbols, fitSymbols)) }
+    }
+    CompositionLocalProvider(LocalSymbolFonts provides symbolPresentation, content = content)
 }
 
 @Composable

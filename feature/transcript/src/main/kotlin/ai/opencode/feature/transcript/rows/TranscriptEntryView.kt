@@ -34,6 +34,7 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
+import ai.opencode.core.ui.fonts.SymbolText
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -98,7 +99,7 @@ private fun ItemView(entry: TranscriptEntry, item: OpenCodeTranscriptItem, rowID
             if (item.id.startsWith(TranscriptTimeStamps.PREFIX)) {
                 TranscriptTimeStamp(item.text)
             } else {
-                Text(item.text, Modifier.fillMaxWidth(), style = OpenCodeTextStyles.footnote, color = colors.tertiaryText, textAlign = TextAlign.Center)
+                SymbolText(item.text, Modifier.fillMaxWidth(), style = OpenCodeTextStyles.footnote.copy(textAlign = TextAlign.Center), color = colors.tertiaryText)
             }
 
         is OpenCodeTranscriptItem.AssistantMarkdown -> {
@@ -124,7 +125,7 @@ private fun ItemView(entry: TranscriptEntry, item: OpenCodeTranscriptItem, rowID
             ModelSwitchRule(ModelSwitchLabel(item.model, item.previous, item.name), item.model.providerID)
 
         is OpenCodeTranscriptItem.Notice ->
-            Text(
+            SymbolText(
                 item.text,
                 Modifier.fillMaxWidth(),
                 style = OpenCodeTextStyles.footnote,

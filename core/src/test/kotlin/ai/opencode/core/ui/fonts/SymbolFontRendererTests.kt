@@ -3,6 +3,7 @@ package ai.opencode.core.ui.fonts
 import ai.opencode.core.ui.OpenCodeFonts
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -79,6 +80,19 @@ class SymbolFontRendererTests {
         assertEquals(2, additions.size)
         assertEquals(SpanStyle(fontFamily = symbolFamily, fontStyle = FontStyle.Normal, fontWeight = FontWeight.Normal, fontSynthesis = FontSynthesis.None), additions.first().item)
         assertEquals(9.5.sp, additions.last().item.fontSize)
+    }
+
+    @Test fun linkRangesAndStreamingSurrogateBoundariesStayIntact() {
+        val point = String(Character.toChars(0xF0001))
+        val partial = AnnotatedString("prefix " + point.first())
+        assertSame(partial, renderer().decorate(partial, base, density))
+        val complete = AnnotatedString.Builder("prefix " + point + " suffix").apply {
+            addLink(LinkAnnotation.Url("https://example.test"), 7, 9)
+        }.toAnnotatedString()
+        val result = renderer().decorate(complete, base, density)
+        assertEquals(complete.text, result.text)
+        assertEquals(complete.getLinkAnnotations(0, complete.length), result.getLinkAnnotations(0, result.length))
+        assertEquals(7 to 9, result.spanStyles.single().let { it.start to it.end })
     }
 
     @Test fun monoFitIsProportionalAndCanBeDisabled() {

@@ -30,7 +30,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
+import ai.opencode.core.ui.fonts.SymbolText
 import androidx.compose.material3.Text
+import ai.opencode.core.ui.fonts.SymbolText
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -186,7 +188,7 @@ fun QuotePreview(text: String, modifier: Modifier = Modifier, maxLines: Int = In
                 .clip(RoundedCornerShape(1.dp))
                 .background(colors.border),
         )
-        Text(
+        SymbolText(
             text.trim(),
             style = OpenCodeTextStyles.subheadline,
             color = colors.secondaryText,
@@ -207,7 +209,7 @@ private fun QuoteDialog(quote: OpenCodeQuote, onDismiss: () -> Unit) {
             SelectionContainer {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     QuotePreview(quote.text, Modifier.heightIn(max = 320.dp).verticalScroll(rememberScrollState()))
-                    quote.comment?.let { Text(it, style = OpenCodeTextStyles.body, color = OpenCodeTheme.colors.text) }
+                    quote.comment?.let { SymbolText(it, style = OpenCodeTextStyles.body, color = OpenCodeTheme.colors.text) }
                 }
             }
         },

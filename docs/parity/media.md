@@ -114,3 +114,8 @@ Production bugs the ported tests found: none.
 server.md's table.
 
 Total: 184 media tests, all passing (`./gradlew :feature:media:testDebugUnitTest`: 184 run, 0 failed).
+
+### Android-only additional symbol fonts
+
+Android-only symbol-font rendering applies to file viewer code and diff rows using the same
+app-provided symbol renderer. Existing line numbering, source text and syntax colors are kept.

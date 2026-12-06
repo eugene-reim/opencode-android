@@ -25,6 +25,9 @@ internal enum class PrimaryFont { Inter, MonoRegular, MonoBold }
 internal fun isPrivateUse(codePoint: Int): Boolean =
     codePoint in 0xE000..0xF8FF || codePoint in 0xF0000..0xFFFFD || codePoint in 0x100000..0x10FFFD
 
+internal fun String.hasPrivateUseCandidate(): Boolean =
+    any { it.code in 0xE000..0xF8FF || it.code in 0xDB80..0xDBFF }
+
 class SymbolFontRenderer internal constructor(
     private val symbols: FontFamily,
     private val hasSymbol: (Int) -> Boolean,
@@ -38,6 +41,7 @@ class SymbolFontRenderer internal constructor(
         density: Density,
         options: SymbolFontOptions = SymbolFontOptions(),
     ): AnnotatedString {
+        if (!text.text.hasPrivateUseCandidate()) return text
         var builder: AnnotatedString.Builder? = null
         val base = style.toSpanStyle()
         val spans by lazy { text.spanStyles.withIndex().sortedBy { it.value.start } }
