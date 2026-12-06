@@ -1,5 +1,7 @@
 # OpenCode Extended
 
+<img src="docs/assets/ocx-icon.svg" alt="OpenCode Extended" width="96">
+
 OpenCode Extended (OCX) is an unofficial, independently maintained fork of [OpenCode for Android](https://github.com/anomalyco/opencode-android), focused on practical improvements to the mobile OpenCode experience.
 
 The goal is to extend the original client with useful features while staying close to upstream. This fork uses the same OpenCode server and pairing protocol and preserves the original architecture, Android-native design and typography unless a specific improvement requires a change. It is not a replacement backend or an official Anomaly release.

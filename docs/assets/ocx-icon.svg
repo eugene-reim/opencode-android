@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>OpenCode Extended launcher icon</title>
+  <rect width="512" height="512" rx="112" fill="#131010"/>
+  <g transform="translate(256 256) scale(0.85909) translate(-256 -256)">
+    <path d="M320,224V352H192V224H320Z" fill="#5A5858"/>
+    <path d="M128,96H303.25V125.75H354.25V176.75H384V416H128Z M320,160H192V352H320V160Z" fill="#FFFFFF" fill-rule="evenodd"/>
+    <path d="M367,28H401V79H452V113H401V164H367V113H316V79H367Z" fill="#28B9A5"/>
+  </g>
+</svg>
