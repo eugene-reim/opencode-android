@@ -434,3 +434,6 @@ cancellable reducer effect. Disabled or unavailable fonts retain the original te
 Settings exposes the imported symbol font through an Android-only experimental Appearance page,
 with a system document picker, preview, removal and optional conflict/monospace controls.
 The preview uses the production renderer with both original font families.
+
+Repeated symbols reuse a bounded per-decoration span cache, invalidated on effective style
+changes. The cache retains no transcript text between updates.

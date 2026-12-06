@@ -47,40 +47,64 @@ class SymbolFontRenderer internal constructor(
         val spans by lazy { text.spanStyles.withIndex().sortedBy { it.value.start } }
         val active = TreeMap<Int, AnnotatedString.Range<SpanStyle>>()
         var next = 0
+        var effective = base
+        // Repeated icons in one style need not re-resolve coverage, font size or native advances.
+        // Keep this cache local to one decoration: no retained text, density or style across frames.
+        val styles = HashMap<Int, SpanStyle?>()
 
-        fun styleAt(offset: Int): SpanStyle {
+        fun updateStyle(offset: Int) {
+            var changed = false
             while (next < spans.size && spans[next].value.start <= offset) {
                 val span = spans[next++]
-                if (span.value.end > offset) active[span.index] = span.value
+                if (span.value.end > offset) {
+                    active[span.index] = span.value
+                    changed = true
+                }
             }
-            active.entries.removeAll { it.value.end <= offset }
-            return active.values.fold(base) { result, span -> result.merge(span.item) }
+            if (active.entries.removeAll { it.value.end <= offset }) changed = true
+            if (changed) {
+                val updated = active.values.fold(base) { result, span -> result.merge(span.item) }
+                if (effective != updated) {
+                    effective = updated
+                    styles.clear()
+                }
+            }
+        }
+
+        fun symbolStyle(point: Int): SpanStyle? {
+            if (!hasSymbol(point)) return null
+            val primary = when (effective.fontFamily) {
+                OpenCodeFonts.system, null -> PrimaryFont.Inter
+                OpenCodeFonts.monospace -> if ((effective.fontWeight ?: FontWeight.Normal) > FontWeight.Medium) {
+                    PrimaryFont.MonoBold
+                } else PrimaryFont.MonoRegular
+                else -> return null
+            }
+            if (!options.preferSymbols && primaryHasGlyph(primary, point)) return null
+            val size = if (options.fitMonospace && primary != PrimaryFont.Inter) {
+                fittedSize(point, primary, base, effective, density)
+            } else TextUnit.Unspecified
+            return SpanStyle(
+                fontFamily = symbols,
+                fontWeight = FontWeight.Normal,
+                fontStyle = FontStyle.Normal,
+                fontSynthesis = FontSynthesis.None,
+                fontSize = size,
+            )
         }
 
         var start = 0
         while (start < text.length) {
             val point = Character.codePointAt(text.text, start)
             val end = start + Character.charCount(point)
-            if (isPrivateUse(point) && hasSymbol(point)) {
-                val effective = styleAt(start)
-                val primary = when (effective.fontFamily) {
-                    OpenCodeFonts.system, null -> PrimaryFont.Inter
-                    OpenCodeFonts.monospace -> if ((effective.fontWeight ?: FontWeight.Normal) > FontWeight.Medium) {
-                        PrimaryFont.MonoBold
-                    } else PrimaryFont.MonoRegular
-                    else -> null
+            if (isPrivateUse(point)) {
+                updateStyle(start)
+                val span = if (styles.containsKey(point)) styles[point] else {
+                    symbolStyle(point).also {
+                        if (styles.size < 256) styles[point] = it
+                    }
                 }
-                if (primary != null && (options.preferSymbols || !primaryHasGlyph(primary, point))) {
-                    val size = if (options.fitMonospace && primary != PrimaryFont.Inter) {
-                        fittedSize(point, primary, base, effective, density)
-                    } else TextUnit.Unspecified
-                    val span = SpanStyle(
-                        fontFamily = symbols,
-                        fontWeight = FontWeight.Normal,
-                        fontStyle = FontStyle.Normal,
-                        fontSynthesis = FontSynthesis.None,
-                        fontSize = size,
-                    )
+                if (span != null) {
                     val target = builder ?: AnnotatedString.Builder(text).also { builder = it }
                     target.addStyle(span, start, end)
                 }

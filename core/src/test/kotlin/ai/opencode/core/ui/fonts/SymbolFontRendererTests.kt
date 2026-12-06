@@ -121,6 +121,30 @@ class SymbolFontRendererTests {
         assertSame(text, renderer().decorate(text, base, density))
     }
 
+    @Test fun repeatedGlyphsReuseStylesButRespectStyleChanges() {
+        var lookups = 0
+        val text = AnnotatedString.Builder("\uF013".repeat(12)).apply {
+            addStyle(SpanStyle(fontFamily = OpenCodeFonts.monospace, fontSize = 16.sp), 4, 8)
+        }.toAnnotatedString()
+        val result = renderer(onLookup = { lookups++ }).decorate(text, base, density)
+        assertEquals(text.text, result.text)
+        assertEquals(3, lookups)
+        val added = result.spanStyles.drop(1)
+        assertEquals(12, added.size)
+        assertEquals(9.5.sp, added[4].item.fontSize)
+        assertFalse(added[8].item.fontSize.isSp)
+    }
+
+    @Test fun repeatedMissingGlyphsAreCachedWithinOneDecoration() {
+        var lookups = 0
+        val renderer = renderer(onLookup = { lookups++ })
+        val text = AnnotatedString("\uEFFF".repeat(100))
+        assertSame(text, renderer.decorate(text, base, density))
+        assertEquals(1, lookups)
+        assertSame(text, renderer.decorate(text, base, density))
+        assertEquals(2, lookups)
+    }
+
     @Test fun existingSpanOrderAndEndBoundariesAreRespected() {
         val text = AnnotatedString.Builder("\uF013\uF013\uF013").apply {
             addStyle(SpanStyle(fontFamily = OpenCodeFonts.monospace, fontSize = 16.sp), 0, 2)
