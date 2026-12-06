@@ -32,9 +32,8 @@ half4 main(float2 fragCoord) {
 """
 
 /**
- * The OpenCode mark in units of mu (a 4×5 frame with a 2×3 opening and a 2×2 block seated in its
- * bottom), with the bloom it throws once lit and the low glow of a failure, as one premultiplied
- * layer drawn over the needles.
+ * The OCX mark, matching the launcher vector in a 512-unit coordinate system, with the
+ * connected bloom and failure glow as one premultiplied layer over the needles.
  */
 internal const val ResonanceMarkShaderSource = """
 uniform float k;
@@ -69,13 +68,23 @@ float4 over(float4 layer, float3 color, float a) {
 
 half4 main(float2 fragCoord) {
     float2 p = fragCoord / k;
-    float uu = mu * (1.0 + 0.03 * wc * exp(-tc * 6.0) * sin(tc * 15.0));
+    float uu = mu * 0.88 * (1.0 + 0.03 * wc * exp(-tc * 6.0) * sin(tc * 15.0));
     float2 q = p - mc - float2(we * 3.0 * exp(-te * 7.0) * sin(te * 36.0), 0.0);
     float od = sdBox(q, float2(2.0 * uu, 2.5 * uu));
     float hd = sdBox(q, float2(uu, 1.5 * uu));
-    float fd = max(od, -hd);
+    float unit = uu / 64.0;
+    float2 v = q / unit + float2(256.0);
+    float cut = min(
+        sdBox(v - float2(407.625, 62.875), float2(104.375, 62.875)),
+        sdBox(v - float2(433.125, 88.375), float2(78.875, 88.375))
+    ) * unit;
+    float fd = max(max(od, -hd), -cut);
     float bd = sdBox(q - float2(0.0, 0.5 * uu), float2(uu));
-    float away = max(od, 0.0);
+    float pd = min(
+        sdBox(v - float2(384.0, 96.0), float2(17.0, 68.0)),
+        sdBox(v - float2(384.0, 96.0), float2(68.0, 17.0))
+    ) * unit;
+    float away = max(min(od, pd), 0.0);
 
     float4 layer = float4(0.0);
     float flash = exp(-tc * 1.4);
@@ -100,6 +109,8 @@ half4 main(float2 fragCoord) {
     block = mix(block, ember * (0.94 + 0.06 * sin(breath * 1.6)), we);
     layer = over(layer, block, sat(0.5 - bd * k) * vis);
     layer = over(layer, frame, sat(0.5 - fd * k) * vis);
+    float3 accent = float3(40.0, 185.0, 165.0) / 255.0;
+    layer = over(layer, accent, sat(0.5 - pd * k) * vis);
 
     float3 dither = float3((ign(fragCoord) + ign(fragCoord + float2(47.0, 17.0)) - 1.0) / 255.0);
     layer.rgb = clamp(layer.rgb + dither * layer.a, 0.0, layer.a);
